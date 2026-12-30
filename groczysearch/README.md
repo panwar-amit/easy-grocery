@@ -1,6 +1,6 @@
 # Groczy Search
 
-Search with Solr in English and Hindi, filters for category and price, and sorting by name or price. It has an index of its own, `groczyIndex`; the other sites are not touched.
+Search with Solr in English and Hindi, filters for category and price (cheapest range first), and sorting by name or price. In the Hindi shop, people search with Hindi words: "आटा", not "atta". It has an index of its own, `groczyIndex`; the other sites are not touched.
 
 Words of five letters or more may have typing errors. Shorter ones must be right: with typing errors allowed, "dal" found half of the shop.
 

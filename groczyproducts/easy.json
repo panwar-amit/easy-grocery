@@ -4,7 +4,7 @@
     "name": "Groczy Products",
     "version": "1.0.0",
     "easyVersion": "2612",
-    "description": "Categories and sample products of Groczy with pictures, HSN codes and GST bands. No prices and no stock.",
+    "description": "Categories and sample products of Groczy with HSN codes and GST bands. No prices and no stock.",
     "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczyproducts/README.md",
     "authors": [
         "Amit Panwar"

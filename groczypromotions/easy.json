@@ -1,0 +1,25 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczypromotions",
+    "name": "Groczy Promotions",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "The promotion banners on the start page of Groczy, in English and Hindi, for phones to wide screens.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczypromotions/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "content",
+        "promotion"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczycontent",
+            "com.github.panwaramit.easy:groczypublish"
+        ]
+    },
+    "requiredForStartup": false
+}

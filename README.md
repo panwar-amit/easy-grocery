@@ -6,14 +6,22 @@ A grocery store beside the stores that you have already: prices in rupees with G
 |---|---|---|---|
 | [groczygst](groczygst/README.md) | The GST bands and the tax of each cart and order | | |
 | [groczysite](groczysite/README.md) | The site, the store and empty catalogs | `groczygst` | |
+| [groczyhindi](groczyhindi/README.md) | Hindi names of states, titles and cards | `groczygst`, `groczysite` | |
 | [groczypublish](groczypublish/README.md) | The job that puts catalogs online and builds the search | `groczysite` | |
-| [groczyproducts](groczyproducts/README.md) | 66 sample products in 8 categories, with pictures | `groczypublish` | products come from a PIM system |
+| [groczyproducts](groczyproducts/README.md) | 66 sample products in 8 categories | `groczypublish` | products come from a PIM system |
+| [groczypictures](groczypictures/README.md) | Their pictures, in six sizes | `groczyproducts`, `groczypublish` | you have photos |
 | [groczyprices](groczyprices/README.md) | Their prices | `groczypublish` | prices come from an ERP system |
 | [groczystock](groczystock/README.md) | A warehouse and their stock | `groczypublish` | stock comes from a warehouse system |
 | [groczydelivery](groczydelivery/README.md) | Standard and express delivery | `groczysite` | a carrier decides |
 | [groczysearch](groczysearch/README.md) | Search, filters and sorting with Solr | `groczypublish` | another search is used |
 | [groczycontent](groczycontent/README.md) | Pages, menus and texts for a Spartacus storefront | `groczypublish` | |
 | [groczyfeatured](groczyfeatured/README.md) | Which products the start page shows | `groczycontent`, `groczyproducts` | products come from elsewhere |
+| [groczypromotions](groczypromotions/README.md) | The promotion banners of the start page | `groczycontent`, `groczypublish` | a marketing tool brings them |
+| [groczyconsents](groczyconsents/README.md) | What customers may agree to, such as news by e-mail | `groczysite` | a consent tool is used |
+| [groczystorefront](groczystorefront/README.md) | Where the storefront runs | `groczysite` | |
+| [groczypayment](groczypayment/README.md) | SAP's mock payment, to try the checkout | `groczystorefront` | **before you sell:** a payment provider |
+| [groczysignin](groczysignin/README.md) | The public client with which customers sign in | `groczystorefront` | customers sign in elsewhere |
+| [groczyregistration](groczyregistration/README.md) | Registration with a code by e-mail | `groczycontent`, `groczysignin`, `groczyconsents`, `groczypublish` | customers register elsewhere |
 
 Prices, stock, delivery and search do not need the sample products: they name a product by its code only.
 
@@ -34,10 +42,18 @@ About half a minute after the last one, the shop is online: `https://<server>/oc
 
 In a cluster, one node needs the node group `integration`. Without it the framework skips the ImpEx of an extension. For one node: `cluster.node.groups=integration`.
 
+## The storefront
+
+Its pages are in this repository, its look is in three [Spartacus libraries](https://github.com/panwar-amit/spartacus-libraries): `groczy-theme-sap` (colours and layout), `groczy-banners-sap` (tiles and banners) and `groczy-gst-sap` (the GST statement in cart, checkout and order). Each one can be left out or replaced.
+
 ## Change or replace one part
 
 - **A new version:** update the repository and install that one extension again. Its data is imported again and overwrites the same items. A *reload* takes the code and properties again, but imports **no data**.
 - **An integration instead:** [uninstall](https://sap.github.io/easy-extension-framework/latest/uninstalling-an-easy-extension/) the extension and let your integration write the same items. Each guide says what stays and what the others expect. After a change of products or pages, run the job `groczyPublish`.
+
+## Pictures
+
+All pictures are made from the drawings in `tools/drawings`. After a change of a drawing, `python3 tools/draw_pictures.py` makes the files of all sizes again: six for each product, four for each banner (phone, tablet, computer, wide screen). It needs Google Chrome.
 
 ## Build and test
 

@@ -6,10 +6,12 @@ It makes carts of anonymous customers and places no order. For sandbox shops onl
 """
 import json
 import ssl
+import struct
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from decimal import ROUND_HALF_UP, Decimal
 
 HOST = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "https://localhost:9002"
@@ -81,11 +83,44 @@ everything = call("GET", "products/search", query="", fields="products(code,pric
 check("each product has a price in rupees, stock and a picture",
       len(everything["products"]) >= 66 and all(p.get("price", {}).get("currencyIso") == "INR" and p["stock"]["stockLevelStatus"] != "outOfStock" and p.get("images") for p in everything["products"]),
       len(everything["products"]))
-picture = call("GET", HOST + everything["products"][0]["images"][0]["url"])
-check("a picture is delivered as a drawing", (picture.get("type") or "").startswith("image/svg+xml"), picture.get("type") or picture)
+
+
+def pixels(url):
+    """Kind and size of a picture, read from the file itself"""
+    with urllib.request.urlopen(HOST + url, timeout=30, context=CONTEXT) as answer:
+        data = answer.read()
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return ("png", *struct.unpack(">II", data[16:24]))
+    if data[8:16] == b"WEBPVP8 ":
+        return ("webp", *(side & 0x3FFF for side in struct.unpack("<HH", data[26:30])))
+    if data[8:16] == b"WEBPVP8X":
+        return ("webp", *(1 + int.from_bytes(data[start:start + 3], "little") for start in (24, 27)))
+    return ("something else", 0, 0)
+
+
+SIZES = {"cartIcon": 65, "thumbnail": 96, "product": 300, "zoom": 515}
+wanted, urls = [], []
+for product in everything["products"]:
+    pictures = {i["format"]: i["url"] for i in call("GET", f"products/{product['code']}", fields="images(FULL)").get("images", []) if i["imageType"] == "PRIMARY"}
+    wanted += [(product["code"], name, ("png", side, side)) for name, side in SIZES.items()]
+    urls += [pictures.get(name) for name in SIZES]
+with ThreadPoolExecutor(8) as pool:
+    real = list(pool.map(lambda url: url and pixels(url), urls))
+wrong = [(w, r) for w, r in zip(wanted, real) if w[2] != r]
+check(f"all {len(wanted)} product pictures have the size that they say", not wrong, wrong[:3])
+prices = next((f["values"] for f in call("GET", "products/search", query="", fields="facets(FULL)")["facets"] if f["name"] == "Price"), [])
+starts = [Decimal(v["name"].lstrip("₹").split("-")[0].rstrip("+")) for v in prices]
+check("the price filter goes from cheap to expensive", len(starts) == 5 and starts == sorted(starts), starts)
 home = call("GET", "cms/pages", pageType="ContentPage", pageLabelOrId="homepage", fields="FULL", lang="hi")
 slots = {s["position"]: [c["uid"] for c in s.get("components", {}).get("component", [])] for s in home.get("contentSlots", {}).get("contentSlot", [])}
 check("the start page has its banner, tiles and carousels", slots.get("Section1") and len(slots.get("Section2A", [])) == 4 and slots.get("Section3") and slots.get("Section4"), slots)
+banners = [c for s in home.get("contentSlots", {}).get("contentSlot", []) for c in s.get("components", {}).get("component", []) if c.get("typeCode") == "SimpleResponsiveBannerComponent"]
+check("the start page has a banner, 8 tiles and 3 promotions", len(banners) == 12, [b["uid"] for b in banners])
+for banner in banners:
+    screens = banner.get("media", {})
+    found = {name: pixels(screens[name]["url"]) for name in ("mobile", "tablet", "desktop", "widescreen") if name in screens}
+    check(f"{banner['uid']} has a picture for each screen and a Hindi headline",
+          len(found) == 4 and all(kind == "webp" and width >= 400 for kind, width, _ in found.values()) and any("\u0900" <= c <= "\u097f" for c in screens["mobile"].get("altText", "")), found)
 carousels = [c for s in home.get("contentSlots", {}).get("contentSlot", []) for c in s.get("components", {}).get("component", []) if c.get("typeCode") == "ProductCarouselComponent"]
 check("the carousels show products that can be bought", len(carousels) == 2 and all(call("GET", f"products/{p}").get("code") == p for c in carousels for p in c.get("productCodes", "").split()[:2]) and all(c.get("productCodes") for c in carousels), carousels)
 for kind, code in (("ProductPage", "atta-5kg"), ("CategoryPage", "staples")):
@@ -95,6 +130,26 @@ for kind, code in (("ProductPage", "atta-5kg"), ("CategoryPage", "staples")):
 # Tax. One product of each band; the expected tax is worked out here, not by the shop.
 MIXED = {"onion-1kg": 2, "rice-basmati-1kg": 1, "detergent-1kg": 1, "cola-750ml": 3}
 GROSS = {0: 84, 5: 135, 18: 125, 40: 120}
+# What a storefront needs beside the products
+page = call("GET", "cms/pages", pageType="ContentPage", pageLabelOrId="search")
+check("the search page has the template that Spartacus lays out", page.get("template") == "SearchResultsListPageTemplate", page.get("template"))
+page = json.dumps(call("GET", "cms/pages", pageType="ProductPage", code="atta-5kg"))
+check("a product page shows the title and the way back", "BreadcrumbComponent" in page)
+for label, component in (("/login/register", "RegisterCustomerWithOTPComponent"), ("/register/verify-token", "VerifyOTPForRegistrationComponent")):
+    check(f"{label} asks for the code", component in json.dumps(call("GET", "cms/pages", pageType="ContentPage", pageLabelOrId=label)))
+for lang in ("en", "hi"):
+    consents = call("GET", "users/anonymous/consenttemplates", lang=lang).get("consentTemplates", [])
+    check(f"the newsletter consent has words in {lang}", any(c["id"] == "MARKETING_NEWSLETTER" and c.get("description") for c in consents), consents)
+found = call("GET", "products/search", query=":relevance:allCategories:staples", lang="en", fields="breadcrumbs(facetValueName)")
+check("the page of a category names it", [b.get("facetValueName") for b in found.get("breadcrumbs", [])] not in ([], ["staples"]), found)
+for lang in ("en", "hi"):
+    for path, key in (("countries", "countries"), ("countries/IN/regions", "regions"), ("titles", "titles"), ("cardtypes", "cardTypes")):
+        choices = call("GET", path, lang=lang, **({"type": "SHIPPING"} if path == "countries" else {})).get(key, [])
+        check(f"each choice in {path} has a name in {lang}", choices and all(c.get("name") for c in choices), [c for c in choices if not c.get("name")][:3])
+guid = cart({"atta-5kg": 1}, "IN-KA", "groczy-standard")
+form = call("GET", f"users/anonymous/carts/{guid}/payment/sop/request", responseUrl="https://example.com", fields="FULL")
+check("the card form knows where to go", str(form.get("postUrl", "")).startswith("http"), form)
+
 answer = statement(cart(MIXED))
 bands = {int(Decimal(str(b["rate"]))): b for b in answer.get("bands", [])}
 check("a mixed cart has all four bands", sorted(bands) == [0, 5, 18, 40], answer)

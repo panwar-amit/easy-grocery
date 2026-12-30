@@ -1,0 +1,27 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczyconsents",
+    "name": "Groczy Consents",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "What customers may agree to, or not: news and offers by e-mail. In English and Hindi.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczyconsents/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "customers",
+        "privacy"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczysite"
+        ],
+        "commerce": [
+            "commerceservices"
+        ]
+    },
+    "requiredForStartup": false
+}

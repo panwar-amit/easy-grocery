@@ -1,0 +1,26 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczystorefront",
+    "name": "Groczy Storefront Address",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Tells SAP Commerce where the storefront of Groczy runs: for signing in, the payment form and links in e-mails.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczystorefront/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "storefront"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczysite"
+        ],
+        "commerce": [
+            "commerceservices"
+        ]
+    },
+    "requiredForStartup": false
+}

@@ -1,0 +1,4 @@
+# Nobody can sign in through this storefront any more. The customers stay.
+
+REMOVE OAuthClientDetails; clientId[unique = true]
+                         ; groczy_storefront

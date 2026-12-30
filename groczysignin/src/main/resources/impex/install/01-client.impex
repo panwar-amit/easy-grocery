@@ -1,0 +1,8 @@
+# The storefront signs customers in with the authorization code flow and PKCE. The client is public: a browser can keep no secret.
+# SAP Commerce sends customers back only to this address, so nobody else can use the client.
+
+UPDATE GenericItem[processor = de.hybris.platform.commerceservices.impex.impl.ConfigPropertyImportProcessor]; pk[unique = true]
+$storefront = $config-website.groczy.https
+
+INSERT_UPDATE OAuthClientDetails; clientId[unique = true] ; public ; requireProofKey ; authorities ; scope ; authorizedGrantTypes             ; registeredRedirectUri       ; loginPageUri
+                                ; groczy_storefront       ; true   ; true            ; ROLE_CLIENT ; basic ; authorization_code,refresh_token ; $storefront/oauth-callback ; $storefront/login

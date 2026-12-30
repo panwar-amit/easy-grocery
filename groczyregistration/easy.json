@@ -1,0 +1,31 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczyregistration",
+    "name": "Groczy Registration",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "New customers prove their e-mail address with a code before they get an account. Page and e-mail, in English and Hindi.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczyregistration/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "customers",
+        "registration"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczycontent",
+            "com.github.panwaramit.easy:groczysignin",
+            "com.github.panwaramit.easy:groczyconsents",
+            "com.github.panwaramit.easy:groczypublish"
+        ],
+        "commerce": [
+            "acceleratorcms",
+            "acceleratorservices"
+        ]
+    },
+    "requiredForStartup": false
+}

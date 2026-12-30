@@ -20,6 +20,7 @@
             "com.github.panwaramit.easy:groczypublish"
         ],
         "commerce": [
+            "acceleratorservices",
             "commerceservices",
             "solrfacetsearch"
         ]

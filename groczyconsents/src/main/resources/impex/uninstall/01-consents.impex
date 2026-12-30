@@ -1,0 +1,4 @@
+# Nobody is asked any more. The template stays: what customers agreed to must remain provable.
+
+UPDATE ConsentTemplate; id[unique = true]    ; version[unique = true] ; baseSite(uid)[unique = true] ; exposed
+                      ; MARKETING_NEWSLETTER ; 0                      ; groczy                       ; false

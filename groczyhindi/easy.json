@@ -1,0 +1,28 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczyhindi",
+    "name": "Groczy Hindi Names",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Hindi names of what all shops share: India and its states, titles and kinds of cards. The other shops do not change.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczyhindi/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "hindi",
+        "language"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczygst",
+            "com.github.panwaramit.easy:groczysite"
+        ],
+        "commerce": [
+            "commerceservices"
+        ]
+    },
+    "requiredForStartup": false
+}

@@ -1,0 +1,26 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczypayment",
+    "name": "Groczy Mock Payment",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "SAP's mock payment for Groczy, to try the checkout. No money moves. Replace it by a payment provider before you sell.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczypayment/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "payment"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczystorefront"
+        ],
+        "commerce": [
+            "acceleratorservices"
+        ]
+    },
+    "requiredForStartup": false
+}

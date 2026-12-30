@@ -1,0 +1,24 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczypictures",
+    "name": "Groczy Pictures",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Pictures of the sample products in all sizes that SAP Commerce uses. Replace it when a picture database (DAM) delivers them.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczypictures/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "catalog"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczyproducts",
+            "com.github.panwaramit.easy:groczypublish"
+        ]
+    },
+    "requiredForStartup": false
+}

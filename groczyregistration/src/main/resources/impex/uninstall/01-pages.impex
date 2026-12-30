@@ -1,0 +1,7 @@
+# Spartacus's simple form takes the place of the two pages. It works only with otp.customer.registration.enabled.groczy=false.
+# The second page and the e-mail stay, unused.
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version[default = 'Staged'])[default = 'groczyContentCatalog:Staged']
+
+UPDATE ContentSlot; $contentCV[unique = true] ; uid[unique = true]       ; cmsComponents(uid, $contentCV)
+                  ;                           ; BodyContentSlot-register ; RegisterCustomerComponent

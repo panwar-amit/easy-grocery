@@ -7,7 +7,7 @@
 
 Both are for all of India. SAP Commerce spreads the tax of the delivery over the bands in the cart.
 
-If you change the ₹499, change it in the texts of [groczycontent](../groczycontent/README.md) too: the start page and the answers name it.
+If you change the ₹499, change it in the answers of [groczycontent](../groczycontent/README.md) and on the banner of [groczypromotions](../groczypromotions/README.md) too.
 
 **With a carrier instead:** connect your own delivery modes with the store `groczy`. Without a delivery mode nobody can order.
 

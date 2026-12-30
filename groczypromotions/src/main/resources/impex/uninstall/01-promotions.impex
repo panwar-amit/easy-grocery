@@ -1,0 +1,6 @@
+# The place of the promotions is empty and no longer shown. The banners stay for the next time.
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version[default = 'Staged'])[default = 'groczyContentCatalog:Staged']
+
+UPDATE ContentSlot; $contentCV[unique = true] ; uid[unique = true]      ; cmsComponents(uid)
+                  ;                           ; PromotionsSlot-homepage ;

@@ -1,0 +1,4 @@
+# Puts the change online
+
+INSERT Task; runnerBean          ; contextItem(EasyCronJob.code) ; executionTimeMillis ; executionHourMillis ; expirationTimeMillis
+           ; groczyPublishRunner ; groczyPublish                 ; 0                   ; 0                   ; 4102444800000

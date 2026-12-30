@@ -1,0 +1,5 @@
+# Spartacus asks for this one when a customer registers, on the cookie banner and in the customer's account, and looks for this id.
+# Never change the words of a version that customers agreed to: add a line with the next version instead. They are asked again.
+
+INSERT_UPDATE ConsentTemplate; id[unique = true]    ; version[unique = true] ; baseSite(uid)[unique = true] ; exposed ; name[lang = en]           ; name[lang = hi]          ; description[lang = en]                                                                              ; description[lang = hi]
+                             ; MARKETING_NEWSLETTER ; 0                      ; groczy                       ; true    ; "News and offers"         ; "समाचार और ऑफ़र"          ; "Send me news and offers of Groczy by e-mail. I can change this at any time in my account."          ; "मुझे Groczy के समाचार और ऑफ़र ई-मेल से भेजें। मैं इसे अपने खाते में कभी भी बदल सकता/सकती हूँ।"

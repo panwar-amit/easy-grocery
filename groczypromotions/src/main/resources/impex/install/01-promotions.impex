@@ -1,0 +1,56 @@
+# The three promotion banners. They have a slot of their own, so groczycontent knows nothing of them.
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version[default = 'Staged'])[default = 'groczyContentCatalog:Staged']
+$media = @media[translator = de.hybris.platform.impex.jalo.media.MediaDataTranslator]
+$pictures = $extensionPath/src/main/resources/pictures
+
+INSERT_UPDATE MediaFormat; qualifier[unique = true]
+                         ; mobile
+                         ; tablet
+                         ; desktop
+                         ; widescreen
+
+INSERT_UPDATE Media; $contentCV[unique = true] ; code[unique = true]           ; $media                             ; mediaFormat(qualifier) ; mime[default = image/webp] ; realfilename             ; altText                                       ; folder(qualifier)[default = images]
+                   ;                           ; groczy-delivery-en-mobile     ; $pictures/delivery-mobile.webp     ; mobile                 ;                            ; delivery-mobile.webp     ; "Free delivery from ₹499"                     ;
+                   ;                           ; groczy-delivery-en-tablet     ; $pictures/delivery-tablet.webp     ; tablet                 ;                            ; delivery-tablet.webp     ; "Free delivery from ₹499"                     ;
+                   ;                           ; groczy-delivery-en-desktop    ; $pictures/delivery-desktop.webp    ; desktop                ;                            ; delivery-desktop.webp    ; "Free delivery from ₹499"                     ;
+                   ;                           ; groczy-delivery-en-widescreen ; $pictures/delivery-widescreen.webp ; widescreen             ;                            ; delivery-widescreen.webp ; "Free delivery from ₹499"                     ;
+                   ;                           ; groczy-delivery-hi-mobile     ; $pictures/delivery-mobile.webp     ; mobile                 ;                            ; delivery-mobile.webp     ; "₹499 से मुफ़्त डिलीवरी"                      ;
+                   ;                           ; groczy-delivery-hi-tablet     ; $pictures/delivery-tablet.webp     ; tablet                 ;                            ; delivery-tablet.webp     ; "₹499 से मुफ़्त डिलीवरी"                      ;
+                   ;                           ; groczy-delivery-hi-desktop    ; $pictures/delivery-desktop.webp    ; desktop                ;                            ; delivery-desktop.webp    ; "₹499 से मुफ़्त डिलीवरी"                      ;
+                   ;                           ; groczy-delivery-hi-widescreen ; $pictures/delivery-widescreen.webp ; widescreen             ;                            ; delivery-widescreen.webp ; "₹499 से मुफ़्त डिलीवरी"                      ;
+                   ;                           ; groczy-monthly-en-mobile      ; $pictures/monthly-mobile.webp      ; mobile                 ;                            ; monthly-mobile.webp      ; "Atta, rice, dal and oil for the whole month" ;
+                   ;                           ; groczy-monthly-en-tablet      ; $pictures/monthly-tablet.webp      ; tablet                 ;                            ; monthly-tablet.webp      ; "Atta, rice, dal and oil for the whole month" ;
+                   ;                           ; groczy-monthly-en-desktop     ; $pictures/monthly-desktop.webp     ; desktop                ;                            ; monthly-desktop.webp     ; "Atta, rice, dal and oil for the whole month" ;
+                   ;                           ; groczy-monthly-en-widescreen  ; $pictures/monthly-widescreen.webp  ; widescreen             ;                            ; monthly-widescreen.webp  ; "Atta, rice, dal and oil for the whole month" ;
+                   ;                           ; groczy-monthly-hi-mobile      ; $pictures/monthly-mobile.webp      ; mobile                 ;                            ; monthly-mobile.webp      ; "पूरे महीने का आटा, चावल, दाल और तेल"         ;
+                   ;                           ; groczy-monthly-hi-tablet      ; $pictures/monthly-tablet.webp      ; tablet                 ;                            ; monthly-tablet.webp      ; "पूरे महीने का आटा, चावल, दाल और तेल"         ;
+                   ;                           ; groczy-monthly-hi-desktop     ; $pictures/monthly-desktop.webp     ; desktop                ;                            ; monthly-desktop.webp     ; "पूरे महीने का आटा, चावल, दाल और तेल"         ;
+                   ;                           ; groczy-monthly-hi-widescreen  ; $pictures/monthly-widescreen.webp  ; widescreen             ;                            ; monthly-widescreen.webp  ; "पूरे महीने का आटा, चावल, दाल और तेल"         ;
+                   ;                           ; groczy-chai-en-mobile         ; $pictures/chai-mobile.webp         ; mobile                 ;                            ; chai-mobile.webp         ; "Time for chai"                               ;
+                   ;                           ; groczy-chai-en-tablet         ; $pictures/chai-tablet.webp         ; tablet                 ;                            ; chai-tablet.webp         ; "Time for chai"                               ;
+                   ;                           ; groczy-chai-en-desktop        ; $pictures/chai-desktop.webp        ; desktop                ;                            ; chai-desktop.webp        ; "Time for chai"                               ;
+                   ;                           ; groczy-chai-en-widescreen     ; $pictures/chai-widescreen.webp     ; widescreen             ;                            ; chai-widescreen.webp     ; "Time for chai"                               ;
+                   ;                           ; groczy-chai-hi-mobile         ; $pictures/chai-mobile.webp         ; mobile                 ;                            ; chai-mobile.webp         ; "चाय का समय"                                  ;
+                   ;                           ; groczy-chai-hi-tablet         ; $pictures/chai-tablet.webp         ; tablet                 ;                            ; chai-tablet.webp         ; "चाय का समय"                                  ;
+                   ;                           ; groczy-chai-hi-desktop        ; $pictures/chai-desktop.webp        ; desktop                ;                            ; chai-desktop.webp        ; "चाय का समय"                                  ;
+                   ;                           ; groczy-chai-hi-widescreen     ; $pictures/chai-widescreen.webp     ; widescreen             ;                            ; chai-widescreen.webp     ; "चाय का समय"                                  ;
+
+INSERT_UPDATE MediaContainer; $contentCV[unique = true] ; qualifier[unique = true] ; medias(code, $contentCV)
+                            ;                           ; groczy-delivery-en       ; groczy-delivery-en-mobile,groczy-delivery-en-tablet,groczy-delivery-en-desktop,groczy-delivery-en-widescreen
+                            ;                           ; groczy-delivery-hi       ; groczy-delivery-hi-mobile,groczy-delivery-hi-tablet,groczy-delivery-hi-desktop,groczy-delivery-hi-widescreen
+                            ;                           ; groczy-monthly-en        ; groczy-monthly-en-mobile,groczy-monthly-en-tablet,groczy-monthly-en-desktop,groczy-monthly-en-widescreen
+                            ;                           ; groczy-monthly-hi        ; groczy-monthly-hi-mobile,groczy-monthly-hi-tablet,groczy-monthly-hi-desktop,groczy-monthly-hi-widescreen
+                            ;                           ; groczy-chai-en           ; groczy-chai-en-mobile,groczy-chai-en-tablet,groczy-chai-en-desktop,groczy-chai-en-widescreen
+                            ;                           ; groczy-chai-hi           ; groczy-chai-hi-mobile,groczy-chai-hi-tablet,groczy-chai-hi-desktop,groczy-chai-hi-widescreen
+
+INSERT_UPDATE SimpleResponsiveBannerComponent; $contentCV[unique = true] ; uid[unique = true] ; name               ; media(qualifier, $contentCV)[lang = en] ; media(qualifier, $contentCV)[lang = hi] ; urlLink
+                                             ;                           ; PromotionDelivery  ; "Free delivery"    ; groczy-delivery-en                      ; groczy-delivery-hi                      ; /faq
+                                             ;                           ; PromotionMonthly   ; "The monthly shop" ; groczy-monthly-en                       ; groczy-monthly-hi                       ; /c/staples
+                                             ;                           ; PromotionChai      ; "Time for chai"    ; groczy-chai-en                          ; groczy-chai-hi                          ; /c/drinks
+
+INSERT_UPDATE ContentSlot; $contentCV[unique = true] ; uid[unique = true]      ; name                   ; active[default = true] ; cmsComponents(uid, $contentCV)
+                         ;                           ; PromotionsSlot-homepage ; Promotions of homepage ;                        ; PromotionDelivery,PromotionMonthly,PromotionChai
+
+INSERT_UPDATE ContentSlotForPage; $contentCV[unique = true] ; uid[unique = true]  ; position[unique = true] ; page(uid, $contentCV)[unique = true] ; contentSlot(uid, $contentCV)[unique = true]
+                                ;                           ; Promotions-homepage ; Section2C               ; homepage                             ; PromotionsSlot-homepage

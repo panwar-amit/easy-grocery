@@ -1,0 +1,19 @@
+# The first page asks who the customer is and sends the code. The second one asks for the code and a password.
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version[default = 'Staged'])[default = 'groczyContentCatalog:Staged']
+
+INSERT_UPDATE CMSFlexComponent; $contentCV[unique = true] ; uid[unique = true]               ; name                             ; flexType
+                              ;                           ; RegisterCustomerWithOTPComponent ; RegisterCustomerWithOTPComponent ; RegisterCustomerWithOTPComponent
+                              ;                           ; VerifyOTPForRegistrationComponent ; VerifyOTPForRegistrationComponent ; VerifyOTPForRegistrationComponent
+
+INSERT_UPDATE ContentPage; $contentCV[unique = true] ; uid[unique = true] ; name                ; masterTemplate(uid, $contentCV) ; label                  ; title[lang = en]    ; title[lang = hi] ; defaultPage ; approvalStatus(code)
+                         ;                           ; register           ; "Create an account" ; AccountPageTemplate             ; /login/register        ; "Create an account" ; "खाता बनाएँ"      ; true        ; approved
+                         ;                           ; registerCode       ; "Type in the code"  ; AccountPageTemplate             ; /register/verify-token ; "Type in the code"  ; "कोड लिखें"        ; true        ; approved
+
+INSERT_UPDATE ContentSlot; $contentCV[unique = true] ; uid[unique = true]           ; name                        ; active ; cmsComponents(uid, $contentCV)
+                         ;                           ; BodyContentSlot-register     ; BodyContent of register     ; true   ; RegisterCustomerWithOTPComponent
+                         ;                           ; BodyContentSlot-registerCode ; BodyContent of registerCode ; true   ; VerifyOTPForRegistrationComponent
+
+INSERT_UPDATE ContentSlotForPage; $contentCV[unique = true] ; uid[unique = true]       ; position[unique = true] ; page(uid, $contentCV)[unique = true] ; contentSlot(uid, $contentCV)[unique = true]
+                                ;                           ; BodyContent-register     ; BodyContent             ; register                             ; BodyContentSlot-register
+                                ;                           ; BodyContent-registerCode ; BodyContent             ; registerCode                         ; BodyContentSlot-registerCode

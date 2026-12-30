@@ -1,0 +1,32 @@
+# The e-mail with the code. SAP Commerce finds it by the name VerificationTokenEmailTemplate and fills in the code.
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version[default = 'Staged'])[default = 'groczyContentCatalog:Staged']
+
+UPDATE GenericItem[processor = de.hybris.platform.commerceservices.impex.impl.ConfigPropertyImportProcessor]; pk[unique = true]
+$sender = $config-groczyregistration.sender
+
+INSERT_UPDATE RendererTemplate; code[unique = true]              ; contextClass                                                                                          ; rendererType(code)[default = 'velocity']
+                              ; groczyRegistrationCodeSubject    ; de.hybris.platform.acceleratorservices.process.email.context.impl.VerificationTokenEmailContext ;
+                              ; groczyRegistrationCodeBody       ; de.hybris.platform.acceleratorservices.process.email.context.impl.VerificationTokenEmailContext ;
+
+UPDATE RendererTemplate; code[unique = true]           ; templateScript[lang = en]           ; templateScript[lang = hi]
+                       ; groczyRegistrationCodeSubject ; "Your code for ${ctx.baseSite.name}" ; "${ctx.baseSite.name} के लिए आपका कोड"
+                       ; groczyRegistrationCodeBody    ; "<!DOCTYPE html>
+<html lang=""en""><body style=""font-family: sans-serif; color: #2f1712"">
+<p>Welcome to ${ctx.baseSite.name}! Type this code on the page where you create your account:</p>
+<p style=""font-size: 24px; font-weight: bold; letter-spacing: 2px"">${ctx.tokenCode}</p>
+<p>It is valid for ${ctx.ttlSeconds} seconds, and for ${ctx.maxAttempts} attempts.</p>
+<p>Do not give the code to anybody. We never ask for it. If you did not want an account, you need not do anything.</p>
+</body></html>" ; "<!DOCTYPE html>
+<html lang=""hi""><body style=""font-family: sans-serif; color: #2f1712"">
+<p>${ctx.baseSite.name} में आपका स्वागत है! जिस पेज पर आप खाता बना रहे हैं, वहाँ यह कोड लिखें:</p>
+<p style=""font-size: 24px; font-weight: bold; letter-spacing: 2px"">${ctx.tokenCode}</p>
+<p>यह कोड ${ctx.ttlSeconds} सेकंड तक और ${ctx.maxAttempts} बार तक काम करता है।</p>
+<p>यह कोड किसी को न दें। हम इसे कभी नहीं माँगते। अगर आप खाता नहीं बनाना चाहते थे, तो कुछ करने की ज़रूरत नहीं है।</p>
+</body></html>"
+
+INSERT_UPDATE EmailPageTemplate; $contentCV[unique = true] ; uid[unique = true]             ; name                       ; active ; frontendTemplateName   ; subject(code)                 ; htmlTemplate(code)         ; restrictedPageTypes(code)
+                               ;                           ; VerificationTokenEmailTemplate ; "E-mail with a code"       ; true   ; verificationTokenEmail ; groczyRegistrationCodeSubject ; groczyRegistrationCodeBody ; EmailPage
+
+INSERT_UPDATE EmailPage; $contentCV[unique = true] ; uid[unique = true]     ; name                 ; masterTemplate(uid, $contentCV) ; defaultPage ; approvalStatus(code) ; fromEmail[lang = en] ; fromEmail[lang = hi] ; fromName[lang = en] ; fromName[lang = hi]
+                       ;                           ; VerificationTokenEmail ; "E-mail with a code" ; VerificationTokenEmailTemplate  ; true        ; approved             ; $sender              ; $sender              ; Groczy              ; Groczy

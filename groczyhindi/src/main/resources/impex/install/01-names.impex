@@ -1,0 +1,60 @@
+# A customer who shops in Hindi picks from these lists. Without a Hindi name, the choice is empty.
+# Only the Hindi words are written. What the other languages say stays as it is.
+
+UPDATE Country; isocode[unique = true]; name[lang = hi]
+              ; IN                    ; भारत
+
+UPDATE Region; country(isocode)[unique = true] ; isocode[unique = true] ; name[lang = hi]
+             ; IN                              ; IN-AN                  ; अंडमान और निकोबार द्वीपसमूह
+             ; IN                              ; IN-AP                  ; आंध्र प्रदेश
+             ; IN                              ; IN-AR                  ; अरुणाचल प्रदेश
+             ; IN                              ; IN-AS                  ; असम
+             ; IN                              ; IN-BR                  ; बिहार
+             ; IN                              ; IN-CG                  ; छत्तीसगढ़
+             ; IN                              ; IN-CH                  ; चंडीगढ़
+             ; IN                              ; IN-DH                  ; दादरा और नगर हवेली और दमन और दीव
+             ; IN                              ; IN-DL                  ; दिल्ली
+             ; IN                              ; IN-GA                  ; गोवा
+             ; IN                              ; IN-GJ                  ; गुजरात
+             ; IN                              ; IN-HP                  ; हिमाचल प्रदेश
+             ; IN                              ; IN-HR                  ; हरियाणा
+             ; IN                              ; IN-JH                  ; झारखंड
+             ; IN                              ; IN-JK                  ; जम्मू और कश्मीर
+             ; IN                              ; IN-KA                  ; कर्नाटक
+             ; IN                              ; IN-KL                  ; केरल
+             ; IN                              ; IN-LA                  ; लद्दाख
+             ; IN                              ; IN-LD                  ; लक्षद्वीप
+             ; IN                              ; IN-MH                  ; महाराष्ट्र
+             ; IN                              ; IN-ML                  ; मेघालय
+             ; IN                              ; IN-MN                  ; मणिपुर
+             ; IN                              ; IN-MP                  ; मध्य प्रदेश
+             ; IN                              ; IN-MZ                  ; मिज़ोरम
+             ; IN                              ; IN-NL                  ; नागालैंड
+             ; IN                              ; IN-OD                  ; ओडिशा
+             ; IN                              ; IN-PB                  ; पंजाब
+             ; IN                              ; IN-PY                  ; पुदुचेरी
+             ; IN                              ; IN-RJ                  ; राजस्थान
+             ; IN                              ; IN-SK                  ; सिक्किम
+             ; IN                              ; IN-TN                  ; तमिलनाडु
+             ; IN                              ; IN-TR                  ; त्रिपुरा
+             ; IN                              ; IN-TS                  ; तेलंगाना
+             ; IN                              ; IN-UK                  ; उत्तराखंड
+             ; IN                              ; IN-UP                  ; उत्तर प्रदेश
+             ; IN                              ; IN-WB                  ; पश्चिम बंगाल
+
+UPDATE Title; code[unique = true] ; name[lang = hi]
+            ; mr                  ; श्री
+            ; mrs                 ; श्रीमती
+            ; ms                  ; सुश्री
+            ; miss                ; कुमारी
+            ; dr                  ; डॉ.
+            ; rev                 ; रेव.
+
+UPDATE CreditCardType; code[unique = true] ; name[lang = hi]
+                     ; visa                ; वीज़ा
+                     ; master              ; मास्टरकार्ड
+                     ; mastercard_eurocard ; मास्टरकार्ड/यूरोकार्ड
+                     ; maestro             ; माएस्ट्रो
+                     ; amex                ; अमेरिकन एक्सप्रेस
+                     ; diners              ; डाइनर्स क्लब
+                     ; switch              ; स्विच

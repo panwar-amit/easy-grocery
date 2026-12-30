@@ -1,0 +1,27 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczysignin",
+    "name": "Groczy Sign In",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Lets customers sign in and register in the storefront of Groczy: its public client, without a secret.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczysignin/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "customers"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczystorefront"
+        ],
+        "commerce": [
+            "oauth2commons",
+            "commerceservices"
+        ]
+    },
+    "requiredForStartup": false
+}

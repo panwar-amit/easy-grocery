@@ -6,7 +6,7 @@ INSERT_UPDATE PageTemplate; $contentCV[unique = true] ; uid[unique = true]      
                           ;                           ; LandingPage2Template                 ; LandingPage2                 ; ContentPage,CategoryPage  ;
                           ;                           ; ContentPage1Template                 ; ContentPage1                 ; ContentPage               ;
                           ;                           ; ProductGridPageTemplate              ; ProductGridPage              ; CategoryPage              ;
-                          ;                           ; SearchResultsGridPageTemplate        ; SearchResultsGridPage        ; ContentPage               ;
+                          ;                           ; SearchResultsListPageTemplate        ; SearchResultsListPage        ; ContentPage               ;
                           ;                           ; SearchResultsEmptyPageTemplate       ; SearchResultsEmptyPage       ; ContentPage               ;
                           ;                           ; ProductDetailsPageTemplate           ; ProductDetailsPage           ; ProductPage               ;
                           ;                           ; CartPageTemplate                     ; CartPage                     ; ContentPage               ;
@@ -62,19 +62,19 @@ INSERT_UPDATE ContentSlotName; name[unique = true]    ; template(uid, $contentCV
                              ; Section1               ; ProductGridPageTemplate
                              ; ProductLeftRefinements ; ProductGridPageTemplate
                              ; ProductGridSlot        ; ProductGridPageTemplate
-                             ; SiteContext            ; SearchResultsGridPageTemplate
-                             ; SiteLinks              ; SearchResultsGridPageTemplate
-                             ; SiteLogo               ; SearchResultsGridPageTemplate
-                             ; SearchBox              ; SearchResultsGridPageTemplate
-                             ; MiniCart               ; SearchResultsGridPageTemplate
-                             ; HeaderLinks            ; SearchResultsGridPageTemplate
-                             ; NavigationBar          ; SearchResultsGridPageTemplate
-                             ; TopHeaderSlot          ; SearchResultsGridPageTemplate
-                             ; BottomHeaderSlot       ; SearchResultsGridPageTemplate
-                             ; Footer                 ; SearchResultsGridPageTemplate
-                             ; Section2               ; SearchResultsGridPageTemplate
-                             ; ProductLeftRefinements ; SearchResultsGridPageTemplate
-                             ; SearchResultsGridSlot  ; SearchResultsGridPageTemplate
+                             ; SiteContext            ; SearchResultsListPageTemplate
+                             ; SiteLinks              ; SearchResultsListPageTemplate
+                             ; SiteLogo               ; SearchResultsListPageTemplate
+                             ; SearchBox              ; SearchResultsListPageTemplate
+                             ; MiniCart               ; SearchResultsListPageTemplate
+                             ; HeaderLinks            ; SearchResultsListPageTemplate
+                             ; NavigationBar          ; SearchResultsListPageTemplate
+                             ; TopHeaderSlot          ; SearchResultsListPageTemplate
+                             ; BottomHeaderSlot       ; SearchResultsListPageTemplate
+                             ; Footer                 ; SearchResultsListPageTemplate
+                             ; Section2               ; SearchResultsListPageTemplate
+                             ; ProductLeftRefinements ; SearchResultsListPageTemplate
+                             ; SearchResultsListSlot  ; SearchResultsListPageTemplate
                              ; SiteContext            ; SearchResultsEmptyPageTemplate
                              ; SiteLinks              ; SearchResultsEmptyPageTemplate
                              ; SiteLogo               ; SearchResultsEmptyPageTemplate

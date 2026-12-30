@@ -54,6 +54,12 @@ INSERT_UPDATE CMSNavigationNode; uid[unique = true]                 ; $contentCV
                                ; Category-sauces-NavNode            ;                           ; "Pickles & Sauces"     ; CategoryNavNode         ; "Pickles & Sauces"     ; अचार और सॉस
                                ; Category-home-care-NavNode         ;                           ; "Home & Personal Care" ; CategoryNavNode         ; "Home & Personal Care" ; घर और निजी देखभाल
 
+# The order of the menus. SAP Commerce imports several lines at once, so the lines above alone leave it to chance.
+UPDATE CMSNavigationNode; uid[unique = true] ; $contentCV[unique = true] ; children(uid, $contentCV)
+                        ; CategoryNavNode    ;                           ; Category-fruits-vegetables-NavNode,Category-dairy-eggs-NavNode,Category-staples-NavNode,Category-spices-oils-NavNode,Category-snacks-NavNode,Category-drinks-NavNode,Category-sauces-NavNode,Category-home-care-NavNode
+                        ; MyAccountNavNode   ;                           ; OrdersNavNode,WishListNavNode,AddressBookNavNode,PaymentDetailsNavNode,ProfileNavNode,EmailNavNode,PasswordNavNode,ConsentsNavNode,CloseAccountNavNode,SignOutNavNode
+                        ; FooterHelpNavNode  ;                           ; ContactNavNode,FaqNavNode,TermsNavNode
+
 INSERT_UPDATE CMSNavigationEntry; uid[unique = true]                      ; $contentCV[unique = true] ; name                   ; navigationNode(uid, $contentCV)    ; item(CMSLinkComponent.uid, CMSLinkComponent.$contentCV)
                                 ; OrdersNavNodeEntry                      ;                           ; "Orders"               ; OrdersNavNode                      ; OrdersLink
                                 ; WishListNavNodeEntry                    ;                           ; "Wish list"            ; WishListNavNode                    ; WishListLink
