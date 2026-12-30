@@ -1,0 +1,13 @@
+# The search index. It belongs to this site only.
+
+INSERT_UPDATE SolrSearchConfig; description[unique = true] ; pageSize
+                              ; groczySearch               ; 24
+
+INSERT_UPDATE SolrIndexedType; identifier[unique = true] ; type(code) ; variant
+                             ; groczyProductType         ; Product    ; false
+
+INSERT_UPDATE SolrFacetSearchConfig; name[unique = true] ; description     ; indexNamePrefix ; languages(isocode) ; currencies(isocode) ; solrServerConfig(name) ; solrSearchConfig(description) ; solrIndexConfig(name) ; solrIndexedTypes(identifier) ; enabledLanguageFallbackMechanism ; catalogVersions(catalog(id), version)
+                                   ; groczyIndex         ; Groczy products ; groczy          ; en,hi              ; INR                 ; Default                ; groczySearch                  ; Default               ; groczyProductType            ; true                             ; groczyProductCatalog:Online,groczyProductCatalog:Staged
+
+UPDATE CMSSite; uid[unique = true] ; solrFacetSearchConfiguration(name)
+              ; groczy             ; groczyIndex

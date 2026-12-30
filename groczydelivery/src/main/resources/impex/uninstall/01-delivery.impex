@@ -1,0 +1,5 @@
+# The store offers these modes no longer. They stay: orders use them.
+
+REMOVE BaseStore2DeliveryModeRel; source(uid)[unique = true]; target(code)[unique = true]
+; groczy ; groczy-standard
+; groczy ; groczy-express

@@ -1,0 +1,9 @@
+# The only place where the pages of Groczy name its products
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version[default = 'Staged'])[default = 'groczyContentCatalog:Staged']
+
+$products = products(code, catalogVersion(catalog(id[default = 'groczyProductCatalog']), version[default = 'Staged']))
+
+UPDATE ProductCarouselComponent; $contentCV[unique = true] ; uid[unique = true] ; $products
+                               ;                           ; FreshCarousel      ; tomato-500g,spinach-bunch,banana-6,mango-1kg,paneer-200g,curd-400g,okra-250g,lemon-4
+                               ;                           ; StaplesCarousel    ; atta-5kg,rice-basmati-1kg,toor-dal-1kg,ghee-500ml,turmeric-200g,tea-500g,mustard-oil-1l,garam-masala-100g

@@ -1,0 +1,4 @@
+# The shop closes. The store, the catalogs and the rupee stay: orders, carts and prices use them. A new installation opens it again.
+
+UPDATE CMSSite; uid[unique = true]; active
+; groczy ; false

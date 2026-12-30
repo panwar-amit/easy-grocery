@@ -1,0 +1,72 @@
+# Sample products. The names, texts and pictures are made for Groczy; no brand of others is used.
+# HSN codes and bands: see README.md. Check them with a tax adviser before you sell.
+
+$catalogVersion = catalogVersion(catalog(id[default = 'groczyProductCatalog']), version[default = 'Staged'])[unique = true, default = 'groczyProductCatalog:Staged']
+
+INSERT_UPDATE Product; code[unique = true] ; supercategories(code, $catalogVersion) ; unit(code)[default = pieces] ; groczyHsn ; Europe1PriceFactory_PTG(code) ; approvalStatus(code)[default = approved] ; $catalogVersion
+                     ; onion-1kg           ; fruits-vegetables                      ;                              ; 0703      ; gst-0                         ;                                          ;
+                     ; potato-1kg          ; fruits-vegetables                      ;                              ; 0701      ; gst-0                         ;                                          ;
+                     ; tomato-500g         ; fruits-vegetables                      ;                              ; 0702      ; gst-0                         ;                                          ;
+                     ; okra-250g           ; fruits-vegetables                      ;                              ; 0709      ; gst-0                         ;                                          ;
+                     ; spinach-bunch       ; fruits-vegetables                      ;                              ; 0709      ; gst-0                         ;                                          ;
+                     ; coriander-bunch     ; fruits-vegetables                      ;                              ; 0709      ; gst-0                         ;                                          ;
+                     ; cauliflower-1       ; fruits-vegetables                      ;                              ; 0704      ; gst-0                         ;                                          ;
+                     ; ginger-100g         ; fruits-vegetables                      ;                              ; 0910      ; gst-0                         ;                                          ;
+                     ; lemon-4             ; fruits-vegetables                      ;                              ; 0805      ; gst-0                         ;                                          ;
+                     ; banana-6            ; fruits-vegetables                      ;                              ; 0803      ; gst-0                         ;                                          ;
+                     ; mango-1kg           ; fruits-vegetables                      ;                              ; 0804      ; gst-0                         ;                                          ;
+                     ; apple-4             ; fruits-vegetables                      ;                              ; 0808      ; gst-0                         ;                                          ;
+                     ; milk-fresh-500ml    ; dairy-eggs                             ;                              ; 0401      ; gst-0                         ;                                          ;
+                     ; milk-uht-1l         ; dairy-eggs                             ;                              ; 0401      ; gst-0                         ;                                          ;
+                     ; curd-400g           ; dairy-eggs                             ;                              ; 0403      ; gst-5                         ;                                          ;
+                     ; paneer-200g         ; dairy-eggs                             ;                              ; 0406      ; gst-0                         ;                                          ;
+                     ; butter-100g         ; dairy-eggs                             ;                              ; 0405      ; gst-5                         ;                                          ;
+                     ; cheese-slices-200g  ; dairy-eggs                             ;                              ; 0406      ; gst-5                         ;                                          ;
+                     ; eggs-6              ; dairy-eggs                             ;                              ; 0407      ; gst-0                         ;                                          ;
+                     ; chapati-10          ; dairy-eggs                             ;                              ; 1905      ; gst-0                         ;                                          ;
+                     ; paratha-frozen-5    ; dairy-eggs                             ;                              ; 2106      ; gst-0                         ;                                          ;
+                     ; atta-5kg            ; staples                                ;                              ; 1101      ; gst-5                         ;                                          ;
+                     ; atta-1kg            ; staples                                ;                              ; 1101      ; gst-5                         ;                                          ;
+                     ; rice-basmati-1kg    ; staples                                ;                              ; 1006      ; gst-5                         ;                                          ;
+                     ; rice-basmati-5kg    ; staples                                ;                              ; 1006      ; gst-5                         ;                                          ;
+                     ; rice-sona-5kg       ; staples                                ;                              ; 1006      ; gst-5                         ;                                          ;
+                     ; toor-dal-1kg        ; staples                                ;                              ; 0713      ; gst-5                         ;                                          ;
+                     ; moong-dal-1kg       ; staples                                ;                              ; 0713      ; gst-5                         ;                                          ;
+                     ; chana-dal-1kg       ; staples                                ;                              ; 0713      ; gst-5                         ;                                          ;
+                     ; rajma-500g          ; staples                                ;                              ; 0713      ; gst-5                         ;                                          ;
+                     ; besan-500g          ; staples                                ;                              ; 1106      ; gst-5                         ;                                          ;
+                     ; poha-500g           ; staples                                ;                              ; 1904      ; gst-5                         ;                                          ;
+                     ; sugar-1kg           ; staples                                ;                              ; 1701      ; gst-5                         ;                                          ;
+                     ; salt-1kg            ; staples                                ;                              ; 2501      ; gst-0                         ;                                          ;
+                     ; turmeric-200g       ; spices-oils                            ;                              ; 0910      ; gst-5                         ;                                          ;
+                     ; chilli-200g         ; spices-oils                            ;                              ; 0904      ; gst-5                         ;                                          ;
+                     ; cumin-100g          ; spices-oils                            ;                              ; 0909      ; gst-5                         ;                                          ;
+                     ; garam-masala-100g   ; spices-oils                            ;                              ; 0910      ; gst-5                         ;                                          ;
+                     ; mustard-oil-1l      ; spices-oils                            ;                              ; 1514      ; gst-5                         ;                                          ;
+                     ; sunflower-oil-1l    ; spices-oils                            ;                              ; 1512      ; gst-5                         ;                                          ;
+                     ; ghee-500ml          ; spices-oils                            ;                              ; 0405      ; gst-5                         ;                                          ;
+                     ; bhujia-200g         ; snacks                                 ;                              ; 2106      ; gst-5                         ;                                          ;
+                     ; mixture-400g        ; snacks                                 ;                              ; 2106      ; gst-5                         ;                                          ;
+                     ; biscuits-250g       ; snacks                                 ;                              ; 1905      ; gst-5                         ;                                          ;
+                     ; papad-200g          ; snacks                                 ;                              ; 1905      ; gst-0                         ;                                          ;
+                     ; chocolate-50g       ; snacks                                 ;                              ; 1806      ; gst-5                         ;                                          ;
+                     ; noodles-280g        ; snacks                                 ;                              ; 1902      ; gst-5                         ;                                          ;
+                     ; almonds-200g        ; snacks                                 ;                              ; 0802      ; gst-5                         ;                                          ;
+                     ; ice-cream-500ml     ; snacks                                 ;                              ; 2105      ; gst-5                         ;                                          ;
+                     ; tea-500g            ; drinks                                 ;                              ; 0902      ; gst-5                         ;                                          ;
+                     ; coffee-instant-100g ; drinks                                 ;                              ; 2101      ; gst-5                         ;                                          ;
+                     ; mango-drink-1l      ; drinks                                 ;                              ; 2202      ; gst-5                         ;                                          ;
+                     ; coconut-water-200ml ; drinks                                 ;                              ; 2009      ; gst-5                         ;                                          ;
+                     ; water-1l            ; drinks                                 ;                              ; 2201      ; gst-5                         ;                                          ;
+                     ; cola-750ml          ; drinks                                 ;                              ; 2202      ; gst-40                        ;                                          ;
+                     ; mango-pickle-400g   ; sauces                                 ;                              ; 2001      ; gst-5                         ;                                          ;
+                     ; ketchup-500g        ; sauces                                 ;                              ; 2103      ; gst-5                         ;                                          ;
+                     ; jam-500g            ; sauces                                 ;                              ; 2007      ; gst-5                         ;                                          ;
+                     ; honey-250g          ; sauces                                 ;                              ; 0409      ; gst-5                         ;                                          ;
+                     ; soap-4x100g         ; home-care                              ;                              ; 3401      ; gst-5                         ;                                          ;
+                     ; toothpaste-150g     ; home-care                              ;                              ; 3306      ; gst-5                         ;                                          ;
+                     ; shampoo-340ml       ; home-care                              ;                              ; 3305      ; gst-5                         ;                                          ;
+                     ; detergent-1kg       ; home-care                              ;                              ; 3402      ; gst-18                        ;                                          ;
+                     ; dishwash-500ml      ; home-care                              ;                              ; 3402      ; gst-18                        ;                                          ;
+                     ; incense-100         ; home-care                              ;                              ; 3307      ; gst-5                         ;                                          ;
+                     ; foil-9m             ; home-care                              ;                              ; 7607      ; gst-18                        ;                                          ;

@@ -1,0 +1,11 @@
+$catalogVersion = catalogVersion(catalog(id[default = 'groczyProductCatalog']), version[default = 'Staged'])[unique = true, default = 'groczyProductCatalog:Staged']
+
+INSERT_UPDATE Category; code[unique = true] ; name[lang = en]      ; name[lang = hi]   ; order ; allowedPrincipals(uid)[default = customergroup] ; $catalogVersion
+                      ; fruits-vegetables   ; Fruits & Vegetables  ; फल और सब्ज़ियाँ   ; 1     ;                                                 ;
+                      ; dairy-eggs          ; Dairy, Bread & Eggs  ; दूध, रोटी और अंडे ; 2     ;                                                 ;
+                      ; staples             ; Atta, Rice & Dal     ; आटा, चावल और दाल  ; 3     ;                                                 ;
+                      ; spices-oils         ; Masala, Oil & Ghee   ; मसाले, तेल और घी  ; 4     ;                                                 ;
+                      ; snacks              ; Snacks & Sweets      ; नमकीन और मिठाई    ; 5     ;                                                 ;
+                      ; drinks              ; Tea, Coffee & Drinks ; चाय, कॉफ़ी और पेय ; 6     ;                                                 ;
+                      ; sauces              ; Pickles & Sauces     ; अचार और सॉस       ; 7     ;                                                 ;
+                      ; home-care           ; Home & Personal Care ; घर और निजी देखभाल ; 8     ;                                                 ;

@@ -1,0 +1,11 @@
+# Groczy Content
+
+The pages for a [Spartacus](https://github.com/SAP/spartacus) storefront: start page, categories, product, cart, checkout, account, and a few texts, with menus in English and Hindi.
+
+- The texts for contact, terms and questions are **samples**. Write your own in SmartEdit or Backoffice before you sell.
+- An installation overwrites the pages that it brings. If your staff changes them, don't install it again without a look at the difference.
+- The product carousels are empty here. [groczyfeatured](../groczyfeatured/README.md) fills them. Empty ones are not shown.
+
+The logo is that of Groczy. The drawings are made for it.
+
+**Uninstall:** the pages stay, so that no work of your staff is lost.

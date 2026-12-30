@@ -1,0 +1,97 @@
+{
+  "itemtypes": [
+    {
+      "code": "Product",
+      "autocreate": "false",
+      "generate": "false",
+      "attributes": [
+        {
+          "qualifier": "groczyHsn",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "HSN code"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_groczyhsn"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "false",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        }
+      ]
+    },
+    {
+      "code": "AbstractOrderEntry",
+      "autocreate": "false",
+      "generate": "false",
+      "attributes": [
+        {
+          "qualifier": "groczyHsn",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "HSN code when it was sold"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_groczyhsn"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "false",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        }
+      ]
+    },
+    {
+      "code": "AbstractOrder",
+      "autocreate": "false",
+      "generate": "false",
+      "attributes": [
+        {
+          "qualifier": "groczySellerState",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "State of the seller when it was sold"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_groczysellerstate"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "false",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczycontent",
+    "name": "Groczy Content",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "The pages, menus and texts of Groczy for a Spartacus storefront, in English and Hindi.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczycontent/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "content"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczysite",
+            "com.github.panwaramit.easy:groczypublish"
+        ],
+        "commerce": [
+            "cms2",
+            "acceleratorcms"
+        ]
+    },
+    "requiredForStartup": false
+}

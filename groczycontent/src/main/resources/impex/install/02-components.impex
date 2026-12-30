@@ -1,0 +1,93 @@
+# Components that Spartacus draws by itself. They only have a name.
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version[default = 'Staged'])[default = 'groczyContentCatalog:Staged']
+
+INSERT_UPDATE CMSFlexComponent; $contentCV[unique = true] ; uid[unique = true]                         ; name                                       ; flexType
+                              ;                           ; AnonymousConsentOpenDialogComponent        ; AnonymousConsentOpenDialogComponent        ; AnonymousConsentOpenDialogComponent
+                              ;                           ; AnonymousConsentManagementBannerComponent  ; AnonymousConsentManagementBannerComponent  ; AnonymousConsentManagementBannerComponent
+                              ;                           ; ScrollToTopComponent                       ; ScrollToTopComponent                       ; ScrollToTopComponent
+                              ;                           ; ProductImagesComponent                     ; ProductImagesComponent                     ; ProductImagesComponent
+                              ;                           ; ProductIntroComponent                      ; ProductIntroComponent                      ; ProductIntroComponent
+                              ;                           ; ProductSummaryComponent                    ; ProductSummaryComponent                    ; ProductSummaryComponent
+                              ;                           ; AddToWishListComponent                     ; AddToWishListComponent                     ; AddToWishListComponent
+                              ;                           ; StockNotificationComponent                 ; StockNotificationComponent                 ; StockNotificationComponent
+                              ;                           ; PageTitleComponent                         ; PageTitleComponent                         ; PageTitleComponent
+                              ;                           ; CartComponent                              ; CartComponent                              ; CartComponent
+                              ;                           ; SaveForLaterComponent                      ; SaveForLaterComponent                      ; SaveForLaterComponent
+                              ;                           ; PotentialPromotionsComponent               ; PotentialPromotionsComponent               ; PotentialPromotionsComponent
+                              ;                           ; CartTotalsComponent                        ; CartTotalsComponent                        ; CartTotalsComponent
+                              ;                           ; CartApplyCouponComponent                   ; CartApplyCouponComponent                   ; CartApplyCouponComponent
+                              ;                           ; CartProceedToCheckoutComponent             ; CartProceedToCheckoutComponent             ; CartProceedToCheckoutComponent
+                              ;                           ; ReturningCustomerLoginComponent            ; ReturningCustomerLoginComponent            ; ReturningCustomerLoginComponent
+                              ;                           ; ReturningCustomerRegisterComponent         ; ReturningCustomerRegisterComponent         ; ReturningCustomerRegisterComponent
+                              ;                           ; RegisterCustomerComponent                  ; RegisterCustomerComponent                  ; RegisterCustomerComponent
+                              ;                           ; ForgotPasswordComponent                    ; ForgotPasswordComponent                    ; ForgotPasswordComponent
+                              ;                           ; ResetPasswordComponent                     ; ResetPasswordComponent                     ; ResetPasswordComponent
+                              ;                           ; ReturningCustomerCheckoutLoginComponent    ; ReturningCustomerCheckoutLoginComponent    ; ReturningCustomerCheckoutLoginComponent
+                              ;                           ; GuestCheckoutLoginComponent                ; GuestCheckoutLoginComponent                ; GuestCheckoutLoginComponent
+                              ;                           ; CheckoutOrchestratorComponent              ; CheckoutOrchestratorComponent              ; CheckoutOrchestrator
+                              ;                           ; CheckoutOrderSummaryComponent              ; CheckoutOrderSummaryComponent              ; CheckoutOrderSummary
+                              ;                           ; CheckoutProgressComponent                  ; CheckoutProgressComponent                  ; CheckoutProgress
+                              ;                           ; CheckoutProgressMobileTopComponent         ; CheckoutProgressMobileTopComponent         ; CheckoutProgressMobileTop
+                              ;                           ; CheckoutDeliveryAddressComponent           ; CheckoutDeliveryAddressComponent           ; CheckoutDeliveryAddress
+                              ;                           ; CheckoutProgressMobileBottomComponent      ; CheckoutProgressMobileBottomComponent      ; CheckoutProgressMobileBottom
+                              ;                           ; CheckoutDeliveryModeComponent              ; CheckoutDeliveryModeComponent              ; CheckoutDeliveryMode
+                              ;                           ; CheckoutPaymentDetailsComponent            ; CheckoutPaymentDetailsComponent            ; CheckoutPaymentDetails
+                              ;                           ; CheckoutReviewPaymentComponent             ; CheckoutReviewPaymentComponent             ; CheckoutReviewPayment
+                              ;                           ; CheckoutReviewOverviewComponent            ; CheckoutReviewOverviewComponent            ; CheckoutReviewOverview
+                              ;                           ; CheckoutReviewShippingComponent            ; CheckoutReviewShippingComponent            ; CheckoutReviewShipping
+                              ;                           ; CheckoutPlaceOrderComponent                ; CheckoutPlaceOrderComponent                ; CheckoutPlaceOrder
+                              ;                           ; OrderConfirmationThankMessageComponent     ; OrderConfirmationThankMessageComponent     ; OrderConfirmationThankMessageComponent
+                              ;                           ; OrderConfirmationShippingComponent         ; OrderConfirmationShippingComponent         ; OrderConfirmationShippingComponent
+                              ;                           ; OrderConfirmationBillingComponent          ; OrderConfirmationBillingComponent          ; OrderConfirmationBillingComponent
+                              ;                           ; OrderConfirmationTotalsComponent           ; OrderConfirmationTotalsComponent           ; OrderConfirmationTotalsComponent
+                              ;                           ; OrderConfirmationContinueButtonComponent   ; OrderConfirmationContinueButtonComponent   ; OrderConfirmationContinueButtonComponent
+                              ;                           ; AccountOrderDetailsSimpleOverviewComponent ; AccountOrderDetailsSimpleOverviewComponent ; AccountOrderDetailsSimpleOverviewComponent
+                              ;                           ; AccountOrderDetailsGroupedItemsComponent   ; AccountOrderDetailsGroupedItemsComponent   ; AccountOrderDetailsGroupedItemsComponent
+                              ;                           ; AccountOrderDetailsBillingComponent        ; AccountOrderDetailsBillingComponent        ; AccountOrderDetailsBillingComponent
+                              ;                           ; AccountOrderDetailsTotalsComponent         ; AccountOrderDetailsTotalsComponent         ; AccountOrderDetailsTotalsComponent
+                              ;                           ; AccountOrderDetailsActionsComponent        ; AccountOrderDetailsActionsComponent        ; AccountOrderDetailsActionsComponent
+                              ;                           ; CancelOrderComponent                       ; CancelOrderComponent                       ; CancelOrderComponent
+                              ;                           ; CancelOrderConfirmationComponent           ; CancelOrderConfirmationComponent           ; CancelOrderConfirmationComponent
+                              ;                           ; ReturnOrderComponent                       ; ReturnOrderComponent                       ; ReturnOrderComponent
+                              ;                           ; ReturnOrderConfirmationComponent           ; ReturnOrderConfirmationComponent           ; ReturnOrderConfirmationComponent
+                              ;                           ; ReturnRequestOverviewComponent             ; ReturnRequestOverviewComponent             ; ReturnRequestOverviewComponent
+                              ;                           ; ReturnRequestItemsComponent                ; ReturnRequestItemsComponent                ; ReturnRequestItemsComponent
+                              ;                           ; ReturnRequestTotalsComponent               ; ReturnRequestTotalsComponent               ; ReturnRequestTotalsComponent
+                              ;                           ; AccountAddressBookComponent                ; AccountAddressBookComponent                ; AccountAddressBookComponent
+                              ;                           ; AccountPaymentDetailsComponent             ; AccountPaymentDetailsComponent             ; AccountPaymentDetailsComponent
+                              ;                           ; WishListComponent                          ; WishListComponent                          ; WishListComponent
+                              ;                           ; UpdateProfileComponent                     ; UpdateProfileComponent                     ; UpdateProfileComponent
+                              ;                           ; UpdateEmailComponent                       ; UpdateEmailComponent                       ; UpdateEmailComponent
+                              ;                           ; UpdatePasswordComponent                    ; UpdatePasswordComponent                    ; UpdatePasswordComponent
+                              ;                           ; ConsentManagementComponent                 ; ConsentManagementComponent                 ; ConsentManagementComponent
+                              ;                           ; CloseAccountComponent                      ; CloseAccountComponent                      ; CloseAccountComponent
+                              ;                           ; ProductDetailsTabComponent                 ; ProductDetailsTabComponent                 ; ProductDetailsTabComponent
+                              ;                           ; ProductReviewsTabComponent                 ; ProductReviewsTabComponent                 ; ProductReviewsTabComponent
+                              ;                           ; AccountOrderHistoryComponent               ; AccountOrderHistoryComponent               ; AccountOrderHistoryComponent
+                              ;                           ; OrderReturnRequestListComponent            ; OrderReturnRequestListComponent            ; OrderReturnRequestListComponent
+
+INSERT_UPDATE CMSSiteContextComponent; $contentCV[unique = true] ; uid[unique = true] ; name      ; context(code)
+                                     ;                           ; LanguageComponent  ; Languages ; LANGUAGE
+
+INSERT_UPDATE SearchBoxComponent; $contentCV[unique = true] ; uid[unique = true] ; name       ; displayProducts ; displaySuggestions ; displayProductImages ; maxProducts ; maxSuggestions ; minCharactersBeforeRequest ; waitTimeBeforeRequest
+                                ;                           ; SearchBox          ; Search box ; true            ; true               ; true                 ; 5           ; 5              ; 3                          ; 300
+
+INSERT_UPDATE MiniCartComponent; $contentCV[unique = true] ; uid[unique = true] ; name   ; totalDisplay(code) ; shownProductCount ; title[lang = en] ; title[lang = hi]
+                               ;                           ; MiniCart           ; Basket ; SUBTOTAL           ; 3                 ; Your basket      ; आपकी टोकरी
+
+INSERT_UPDATE ProductRefinementComponent; $contentCV[unique = true] ; uid[unique = true]       ; name
+                                        ;                           ; RefinementFacetComponent ; Filters
+
+INSERT_UPDATE ProductGridComponent; $contentCV[unique = true] ; uid[unique = true]   ; name
+                                  ;                           ; ProductGridComponent ; Products of a category
+
+INSERT_UPDATE SearchResultsGridComponent; $contentCV[unique = true] ; uid[unique = true] ; name
+                                        ;                           ; SearchResultsGrid  ; Found products
+
+INSERT_UPDATE ProductAddToCartComponent; $contentCV[unique = true] ; uid[unique = true] ; name
+                                       ;                           ; AddToCart          ; Add to the basket
+
+INSERT_UPDATE CMSTabParagraphContainer; $contentCV[unique = true] ; uid[unique = true]              ; name               ; simpleCMSComponents(uid, $contentCV)
+                                      ;                           ; TabPanelContainer               ; Tabs of a product  ; ProductDetailsTabComponent,ProductReviewsTabComponent
+                                      ;                           ; AccountOrderHistoryTabContainer ; Orders and returns ; AccountOrderHistoryComponent,OrderReturnRequestListComponent

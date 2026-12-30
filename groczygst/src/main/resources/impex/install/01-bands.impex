@@ -1,0 +1,24 @@
+# The bands of the Indian goods and services tax since 22 September 2025. A band is a product tax group with a tax.
+# A store uses them when its tax group is groczy-gst. Prices include the tax, as the maximum retail price in India does.
+
+INSERT_UPDATE UserTaxGroup; code[unique = true]; name[lang = en]
+                          ; groczy-gst         ; Indian GST
+
+INSERT_UPDATE ProductTaxGroup; code[unique = true]; name[lang = en]
+                             ; gst-0              ; GST 0 % (nil rated or exempt)
+                             ; gst-5              ; GST 5 % (merit rate)
+                             ; gst-18             ; GST 18 % (standard rate)
+                             ; gst-40             ; GST 40 % (special rate)
+
+INSERT_UPDATE Tax; code[unique = true]; value; name[lang = en]
+                 ; gst-0              ; 0    ; GST 0 %
+                 ; gst-5              ; 5    ; GST 5 %
+                 ; gst-18             ; 18   ; GST 18 %
+                 ; gst-40             ; 40   ; GST 40 %
+
+# Without a catalog version: the bands are the same for each catalog
+INSERT_UPDATE TaxRow; tax(code)[unique = true]; pg(code)[unique = true]; ug(code)[unique = true]
+                    ; gst-0                   ; gst-0                  ; groczy-gst
+                    ; gst-5                   ; gst-5                  ; groczy-gst
+                    ; gst-18                  ; gst-18                 ; groczy-gst
+                    ; gst-40                  ; gst-40                 ; groczy-gst

@@ -1,0 +1,17 @@
+# Delivery prices in rupees, GST included. SAP Commerce spreads their tax over the bands of the goods in the cart.
+
+INSERT_UPDATE Zone; code[unique = true] ; countries(isocode)
+                  ; groczy-india        ; IN
+
+INSERT_UPDATE ZoneDeliveryMode; code[unique = true] ; net   ; active ; name[lang = en]   ; name[lang = hi]   ; description[lang = en]             ; description[lang = hi]
+                              ; groczy-standard     ; false ; true   ; Standard delivery ; सामान्य डिलीवरी   ; In one to two days, free from ₹499 ; एक से दो दिन में, ₹499 से मुफ़्त
+                              ; groczy-express      ; false ; true   ; Express delivery  ; एक्सप्रेस डिलीवरी ; The next day                       ; अगले दिन
+
+INSERT_UPDATE ZoneDeliveryModeValue; deliveryMode(code)[unique = true] ; minimum[unique = true] ; value ; zone(code)[unique = true, default = groczy-india] ; currency(isocode)[unique = true, default = INR]
+                                   ; groczy-standard                   ; 0                      ; 40    ;                                                   ;
+                                   ; groczy-standard                   ; 499                    ; 0     ;                                                   ;
+                                   ; groczy-express                    ; 0                      ; 79    ;                                                   ;
+
+INSERT_UPDATE BaseStore2DeliveryModeRel; source(uid)[unique = true] ; target(code)[unique = true]
+                                       ; groczy                     ; groczy-standard
+                                       ; groczy                     ; groczy-express

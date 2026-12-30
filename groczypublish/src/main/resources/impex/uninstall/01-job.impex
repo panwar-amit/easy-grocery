@@ -1,0 +1,5 @@
+REMOVE EasyCronJob; code[unique = true]
+; groczyPublish
+
+REMOVE ServicelayerJob; code[unique = true]
+; groczyPublishJob

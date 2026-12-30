@@ -1,0 +1,197 @@
+# The templates that Spartacus knows, with the slots that Groczy fills
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version[default = 'Staged'])[default = 'groczyContentCatalog:Staged']
+
+INSERT_UPDATE PageTemplate; $contentCV[unique = true] ; uid[unique = true]                   ; name                         ; restrictedPageTypes(code) ; active[default = true]
+                          ;                           ; LandingPage2Template                 ; LandingPage2                 ; ContentPage,CategoryPage  ;
+                          ;                           ; ContentPage1Template                 ; ContentPage1                 ; ContentPage               ;
+                          ;                           ; ProductGridPageTemplate              ; ProductGridPage              ; CategoryPage              ;
+                          ;                           ; SearchResultsGridPageTemplate        ; SearchResultsGridPage        ; ContentPage               ;
+                          ;                           ; SearchResultsEmptyPageTemplate       ; SearchResultsEmptyPage       ; ContentPage               ;
+                          ;                           ; ProductDetailsPageTemplate           ; ProductDetailsPage           ; ProductPage               ;
+                          ;                           ; CartPageTemplate                     ; CartPage                     ; ContentPage               ;
+                          ;                           ; LoginPageTemplate                    ; LoginPage                    ; ContentPage               ;
+                          ;                           ; CheckoutLoginPageTemplate            ; CheckoutLoginPage            ; ContentPage               ;
+                          ;                           ; MultiStepCheckoutSummaryPageTemplate ; MultiStepCheckoutSummaryPage ; ContentPage               ;
+                          ;                           ; OrderConfirmationPageTemplate        ; OrderConfirmationPage        ; ContentPage               ;
+                          ;                           ; AccountPageTemplate                  ; AccountPage                  ; ContentPage               ;
+                          ;                           ; ErrorPageTemplate                    ; ErrorPage                    ; ContentPage               ;
+
+INSERT_UPDATE ContentSlotName; name[unique = true]    ; template(uid, $contentCV)[unique = true]
+                             ; SiteContext            ; LandingPage2Template
+                             ; SiteLinks              ; LandingPage2Template
+                             ; SiteLogo               ; LandingPage2Template
+                             ; SearchBox              ; LandingPage2Template
+                             ; MiniCart               ; LandingPage2Template
+                             ; HeaderLinks            ; LandingPage2Template
+                             ; NavigationBar          ; LandingPage2Template
+                             ; TopHeaderSlot          ; LandingPage2Template
+                             ; BottomHeaderSlot       ; LandingPage2Template
+                             ; Footer                 ; LandingPage2Template
+                             ; Section1               ; LandingPage2Template
+                             ; Section2A              ; LandingPage2Template
+                             ; Section2B              ; LandingPage2Template
+                             ; Section2C              ; LandingPage2Template
+                             ; Section3               ; LandingPage2Template
+                             ; Section4               ; LandingPage2Template
+                             ; Section5               ; LandingPage2Template
+                             ; SiteContext            ; ContentPage1Template
+                             ; SiteLinks              ; ContentPage1Template
+                             ; SiteLogo               ; ContentPage1Template
+                             ; SearchBox              ; ContentPage1Template
+                             ; MiniCart               ; ContentPage1Template
+                             ; HeaderLinks            ; ContentPage1Template
+                             ; NavigationBar          ; ContentPage1Template
+                             ; TopHeaderSlot          ; ContentPage1Template
+                             ; BottomHeaderSlot       ; ContentPage1Template
+                             ; Footer                 ; ContentPage1Template
+                             ; Section1               ; ContentPage1Template
+                             ; Section2A              ; ContentPage1Template
+                             ; Section2B              ; ContentPage1Template
+                             ; Section3               ; ContentPage1Template
+                             ; SiteContext            ; ProductGridPageTemplate
+                             ; SiteLinks              ; ProductGridPageTemplate
+                             ; SiteLogo               ; ProductGridPageTemplate
+                             ; SearchBox              ; ProductGridPageTemplate
+                             ; MiniCart               ; ProductGridPageTemplate
+                             ; HeaderLinks            ; ProductGridPageTemplate
+                             ; NavigationBar          ; ProductGridPageTemplate
+                             ; TopHeaderSlot          ; ProductGridPageTemplate
+                             ; BottomHeaderSlot       ; ProductGridPageTemplate
+                             ; Footer                 ; ProductGridPageTemplate
+                             ; Section1               ; ProductGridPageTemplate
+                             ; ProductLeftRefinements ; ProductGridPageTemplate
+                             ; ProductGridSlot        ; ProductGridPageTemplate
+                             ; SiteContext            ; SearchResultsGridPageTemplate
+                             ; SiteLinks              ; SearchResultsGridPageTemplate
+                             ; SiteLogo               ; SearchResultsGridPageTemplate
+                             ; SearchBox              ; SearchResultsGridPageTemplate
+                             ; MiniCart               ; SearchResultsGridPageTemplate
+                             ; HeaderLinks            ; SearchResultsGridPageTemplate
+                             ; NavigationBar          ; SearchResultsGridPageTemplate
+                             ; TopHeaderSlot          ; SearchResultsGridPageTemplate
+                             ; BottomHeaderSlot       ; SearchResultsGridPageTemplate
+                             ; Footer                 ; SearchResultsGridPageTemplate
+                             ; Section2               ; SearchResultsGridPageTemplate
+                             ; ProductLeftRefinements ; SearchResultsGridPageTemplate
+                             ; SearchResultsGridSlot  ; SearchResultsGridPageTemplate
+                             ; SiteContext            ; SearchResultsEmptyPageTemplate
+                             ; SiteLinks              ; SearchResultsEmptyPageTemplate
+                             ; SiteLogo               ; SearchResultsEmptyPageTemplate
+                             ; SearchBox              ; SearchResultsEmptyPageTemplate
+                             ; MiniCart               ; SearchResultsEmptyPageTemplate
+                             ; HeaderLinks            ; SearchResultsEmptyPageTemplate
+                             ; NavigationBar          ; SearchResultsEmptyPageTemplate
+                             ; TopHeaderSlot          ; SearchResultsEmptyPageTemplate
+                             ; BottomHeaderSlot       ; SearchResultsEmptyPageTemplate
+                             ; Footer                 ; SearchResultsEmptyPageTemplate
+                             ; MiddleContent          ; SearchResultsEmptyPageTemplate
+                             ; BottomContent          ; SearchResultsEmptyPageTemplate
+                             ; SiteContext            ; ProductDetailsPageTemplate
+                             ; SiteLinks              ; ProductDetailsPageTemplate
+                             ; SiteLogo               ; ProductDetailsPageTemplate
+                             ; SearchBox              ; ProductDetailsPageTemplate
+                             ; MiniCart               ; ProductDetailsPageTemplate
+                             ; HeaderLinks            ; ProductDetailsPageTemplate
+                             ; NavigationBar          ; ProductDetailsPageTemplate
+                             ; TopHeaderSlot          ; ProductDetailsPageTemplate
+                             ; BottomHeaderSlot       ; ProductDetailsPageTemplate
+                             ; Footer                 ; ProductDetailsPageTemplate
+                             ; Summary                ; ProductDetailsPageTemplate
+                             ; UpSelling              ; ProductDetailsPageTemplate
+                             ; CrossSelling           ; ProductDetailsPageTemplate
+                             ; Tabs                   ; ProductDetailsPageTemplate
+                             ; PlaceholderContentSlot ; ProductDetailsPageTemplate
+                             ; SiteContext            ; CartPageTemplate
+                             ; SiteLinks              ; CartPageTemplate
+                             ; SiteLogo               ; CartPageTemplate
+                             ; SearchBox              ; CartPageTemplate
+                             ; MiniCart               ; CartPageTemplate
+                             ; HeaderLinks            ; CartPageTemplate
+                             ; NavigationBar          ; CartPageTemplate
+                             ; TopHeaderSlot          ; CartPageTemplate
+                             ; BottomHeaderSlot       ; CartPageTemplate
+                             ; Footer                 ; CartPageTemplate
+                             ; TopContent             ; CartPageTemplate
+                             ; CenterLeftContentSlot  ; CartPageTemplate
+                             ; CenterRightContentSlot ; CartPageTemplate
+                             ; EmptyCartMiddleContent ; CartPageTemplate
+                             ; BottomContentSlot      ; CartPageTemplate
+                             ; SiteContext            ; LoginPageTemplate
+                             ; SiteLinks              ; LoginPageTemplate
+                             ; SiteLogo               ; LoginPageTemplate
+                             ; SearchBox              ; LoginPageTemplate
+                             ; MiniCart               ; LoginPageTemplate
+                             ; HeaderLinks            ; LoginPageTemplate
+                             ; NavigationBar          ; LoginPageTemplate
+                             ; TopHeaderSlot          ; LoginPageTemplate
+                             ; BottomHeaderSlot       ; LoginPageTemplate
+                             ; Footer                 ; LoginPageTemplate
+                             ; LeftContentSlot        ; LoginPageTemplate
+                             ; RightContentSlot       ; LoginPageTemplate
+                             ; SiteContext            ; CheckoutLoginPageTemplate
+                             ; SiteLinks              ; CheckoutLoginPageTemplate
+                             ; SiteLogo               ; CheckoutLoginPageTemplate
+                             ; SearchBox              ; CheckoutLoginPageTemplate
+                             ; MiniCart               ; CheckoutLoginPageTemplate
+                             ; HeaderLinks            ; CheckoutLoginPageTemplate
+                             ; NavigationBar          ; CheckoutLoginPageTemplate
+                             ; TopHeaderSlot          ; CheckoutLoginPageTemplate
+                             ; BottomHeaderSlot       ; CheckoutLoginPageTemplate
+                             ; Footer                 ; CheckoutLoginPageTemplate
+                             ; LeftContentSlot        ; CheckoutLoginPageTemplate
+                             ; RightContentSlot       ; CheckoutLoginPageTemplate
+                             ; BottomContent          ; CheckoutLoginPageTemplate
+                             ; SiteContext            ; MultiStepCheckoutSummaryPageTemplate
+                             ; SiteLinks              ; MultiStepCheckoutSummaryPageTemplate
+                             ; SiteLogo               ; MultiStepCheckoutSummaryPageTemplate
+                             ; SearchBox              ; MultiStepCheckoutSummaryPageTemplate
+                             ; MiniCart               ; MultiStepCheckoutSummaryPageTemplate
+                             ; HeaderLinks            ; MultiStepCheckoutSummaryPageTemplate
+                             ; NavigationBar          ; MultiStepCheckoutSummaryPageTemplate
+                             ; TopHeaderSlot          ; MultiStepCheckoutSummaryPageTemplate
+                             ; BottomHeaderSlot       ; MultiStepCheckoutSummaryPageTemplate
+                             ; Footer                 ; MultiStepCheckoutSummaryPageTemplate
+                             ; TopContent             ; MultiStepCheckoutSummaryPageTemplate
+                             ; BodyContent            ; MultiStepCheckoutSummaryPageTemplate
+                             ; SideContent            ; MultiStepCheckoutSummaryPageTemplate
+                             ; BottomContent          ; MultiStepCheckoutSummaryPageTemplate
+                             ; SiteContext            ; OrderConfirmationPageTemplate
+                             ; SiteLinks              ; OrderConfirmationPageTemplate
+                             ; SiteLogo               ; OrderConfirmationPageTemplate
+                             ; SearchBox              ; OrderConfirmationPageTemplate
+                             ; MiniCart               ; OrderConfirmationPageTemplate
+                             ; HeaderLinks            ; OrderConfirmationPageTemplate
+                             ; NavigationBar          ; OrderConfirmationPageTemplate
+                             ; TopHeaderSlot          ; OrderConfirmationPageTemplate
+                             ; BottomHeaderSlot       ; OrderConfirmationPageTemplate
+                             ; Footer                 ; OrderConfirmationPageTemplate
+                             ; BodyContent            ; OrderConfirmationPageTemplate
+                             ; SideContent            ; OrderConfirmationPageTemplate
+                             ; SiteContext            ; AccountPageTemplate
+                             ; SiteLinks              ; AccountPageTemplate
+                             ; SiteLogo               ; AccountPageTemplate
+                             ; SearchBox              ; AccountPageTemplate
+                             ; MiniCart               ; AccountPageTemplate
+                             ; HeaderLinks            ; AccountPageTemplate
+                             ; NavigationBar          ; AccountPageTemplate
+                             ; TopHeaderSlot          ; AccountPageTemplate
+                             ; BottomHeaderSlot       ; AccountPageTemplate
+                             ; Footer                 ; AccountPageTemplate
+                             ; TopContent             ; AccountPageTemplate
+                             ; BodyContent            ; AccountPageTemplate
+                             ; SideContent            ; AccountPageTemplate
+                             ; BottomContent          ; AccountPageTemplate
+                             ; SiteContext            ; ErrorPageTemplate
+                             ; SiteLinks              ; ErrorPageTemplate
+                             ; SiteLogo               ; ErrorPageTemplate
+                             ; SearchBox              ; ErrorPageTemplate
+                             ; MiniCart               ; ErrorPageTemplate
+                             ; HeaderLinks            ; ErrorPageTemplate
+                             ; NavigationBar          ; ErrorPageTemplate
+                             ; TopHeaderSlot          ; ErrorPageTemplate
+                             ; BottomHeaderSlot       ; ErrorPageTemplate
+                             ; Footer                 ; ErrorPageTemplate
+                             ; TopContent             ; ErrorPageTemplate
+                             ; MiddleContent          ; ErrorPageTemplate
+                             ; BottomContent          ; ErrorPageTemplate

@@ -1,0 +1,87 @@
+# The menus
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version[default = 'Staged'])[default = 'groczyContentCatalog:Staged']
+
+INSERT_UPDATE CMSLinkComponent; $contentCV[unique = true] ; uid[unique = true]         ; name                   ; url                         ; linkName[lang = en]    ; linkName[lang = hi] ; target(code)[default = sameWindow]
+                              ;                           ; OrdersLink                 ; "Orders"               ; /my-account/orders          ; "Orders"               ; ऑर्डर               ;
+                              ;                           ; WishListLink               ; "Wish list"            ; /my-account/wishlist        ; "Wish list"            ; पसंद की सूची        ;
+                              ;                           ; AddressBookLink            ; "Addresses"            ; /my-account/address-book    ; "Addresses"            ; पते                 ;
+                              ;                           ; PaymentDetailsLink         ; "Payment methods"      ; /my-account/payment-details ; "Payment methods"      ; भुगतान के तरीके     ;
+                              ;                           ; ProfileLink                ; "Personal details"     ; /my-account/update-profile  ; "Personal details"     ; निजी जानकारी        ;
+                              ;                           ; EmailLink                  ; "E-mail address"       ; /my-account/update-email    ; "E-mail address"       ; ई-मेल पता           ;
+                              ;                           ; PasswordLink               ; "Password"             ; /my-account/update-password ; "Password"             ; पासवर्ड             ;
+                              ;                           ; ConsentsLink               ; "Consents"             ; /my-account/consents        ; "Consents"             ; सहमतियाँ            ;
+                              ;                           ; CloseAccountLink           ; "Close the account"    ; /my-account/close-account   ; "Close the account"    ; खाता बंद करें       ;
+                              ;                           ; SignOutLink                ; "Sign out"             ; /logout                     ; "Sign out"             ; साइन आउट            ;
+                              ;                           ; ContactLink                ; "Contact"              ; /contact                    ; "Contact"              ; संपर्क              ;
+                              ;                           ; FaqLink                    ; "Help"                 ; /faq                        ; "Help"                 ; सहायता              ;
+                              ;                           ; TermsLink                  ; "Terms"                ; /terms-and-conditions       ; "Terms"                ; शर्तें              ;
+                              ;                           ; Category-fruits-vegetables ; "Fruits & Vegetables"  ; /c/fruits-vegetables        ; "Fruits & Vegetables"  ; फल और सब्ज़ियाँ     ;
+                              ;                           ; Category-dairy-eggs        ; "Dairy, Bread & Eggs"  ; /c/dairy-eggs               ; "Dairy, Bread & Eggs"  ; दूध, रोटी और अंडे   ;
+                              ;                           ; Category-staples           ; "Atta, Rice & Dal"     ; /c/staples                  ; "Atta, Rice & Dal"     ; आटा, चावल और दाल    ;
+                              ;                           ; Category-spices-oils       ; "Masala, Oil & Ghee"   ; /c/spices-oils              ; "Masala, Oil & Ghee"   ; मसाले, तेल और घी    ;
+                              ;                           ; Category-snacks            ; "Snacks & Sweets"      ; /c/snacks                   ; "Snacks & Sweets"      ; नमकीन और मिठाई      ;
+                              ;                           ; Category-drinks            ; "Tea, Coffee & Drinks" ; /c/drinks                   ; "Tea, Coffee & Drinks" ; चाय, कॉफ़ी और पेय   ;
+                              ;                           ; Category-sauces            ; "Pickles & Sauces"     ; /c/sauces                   ; "Pickles & Sauces"     ; अचार और सॉस         ;
+                              ;                           ; Category-home-care         ; "Home & Personal Care" ; /c/home-care                ; "Home & Personal Care" ; घर और निजी देखभाल   ;
+
+INSERT_UPDATE CMSNavigationNode; uid[unique = true]                 ; $contentCV[unique = true] ; name                   ; parent(uid, $contentCV) ; title[lang = en]       ; title[lang = hi]
+                               ; root                               ;                           ; root                   ;                         ;                        ;
+                               ; GroczyNavNode                      ;                           ; "Groczy"               ; root                    ;                        ;
+                               ; MyAccountNavNode                   ;                           ; "My account"           ; GroczyNavNode           ; My account             ; मेरा खाता
+                               ; CategoryNavNode                    ;                           ; "Categories"           ; GroczyNavNode           ; Categories             ; श्रेणियाँ
+                               ; FooterNavNode                      ;                           ; "Footer"               ; GroczyNavNode           ;                        ;
+                               ; FooterHelpNavNode                  ;                           ; "Help"                 ; FooterNavNode           ; Help                   ; सहायता
+                               ; OrdersNavNode                      ;                           ; "Orders"               ; MyAccountNavNode        ; "Orders"               ; ऑर्डर
+                               ; WishListNavNode                    ;                           ; "Wish list"            ; MyAccountNavNode        ; "Wish list"            ; पसंद की सूची
+                               ; AddressBookNavNode                 ;                           ; "Addresses"            ; MyAccountNavNode        ; "Addresses"            ; पते
+                               ; PaymentDetailsNavNode              ;                           ; "Payment methods"      ; MyAccountNavNode        ; "Payment methods"      ; भुगतान के तरीके
+                               ; ProfileNavNode                     ;                           ; "Personal details"     ; MyAccountNavNode        ; "Personal details"     ; निजी जानकारी
+                               ; EmailNavNode                       ;                           ; "E-mail address"       ; MyAccountNavNode        ; "E-mail address"       ; ई-मेल पता
+                               ; PasswordNavNode                    ;                           ; "Password"             ; MyAccountNavNode        ; "Password"             ; पासवर्ड
+                               ; ConsentsNavNode                    ;                           ; "Consents"             ; MyAccountNavNode        ; "Consents"             ; सहमतियाँ
+                               ; CloseAccountNavNode                ;                           ; "Close the account"    ; MyAccountNavNode        ; "Close the account"    ; खाता बंद करें
+                               ; SignOutNavNode                     ;                           ; "Sign out"             ; MyAccountNavNode        ; "Sign out"             ; साइन आउट
+                               ; ContactNavNode                     ;                           ; "Contact"              ; FooterHelpNavNode       ; "Contact"              ; संपर्क
+                               ; FaqNavNode                         ;                           ; "Help"                 ; FooterHelpNavNode       ; "Help"                 ; सहायता
+                               ; TermsNavNode                       ;                           ; "Terms"                ; FooterHelpNavNode       ; "Terms"                ; शर्तें
+                               ; Category-fruits-vegetables-NavNode ;                           ; "Fruits & Vegetables"  ; CategoryNavNode         ; "Fruits & Vegetables"  ; फल और सब्ज़ियाँ
+                               ; Category-dairy-eggs-NavNode        ;                           ; "Dairy, Bread & Eggs"  ; CategoryNavNode         ; "Dairy, Bread & Eggs"  ; दूध, रोटी और अंडे
+                               ; Category-staples-NavNode           ;                           ; "Atta, Rice & Dal"     ; CategoryNavNode         ; "Atta, Rice & Dal"     ; आटा, चावल और दाल
+                               ; Category-spices-oils-NavNode       ;                           ; "Masala, Oil & Ghee"   ; CategoryNavNode         ; "Masala, Oil & Ghee"   ; मसाले, तेल और घी
+                               ; Category-snacks-NavNode            ;                           ; "Snacks & Sweets"      ; CategoryNavNode         ; "Snacks & Sweets"      ; नमकीन और मिठाई
+                               ; Category-drinks-NavNode            ;                           ; "Tea, Coffee & Drinks" ; CategoryNavNode         ; "Tea, Coffee & Drinks" ; चाय, कॉफ़ी और पेय
+                               ; Category-sauces-NavNode            ;                           ; "Pickles & Sauces"     ; CategoryNavNode         ; "Pickles & Sauces"     ; अचार और सॉस
+                               ; Category-home-care-NavNode         ;                           ; "Home & Personal Care" ; CategoryNavNode         ; "Home & Personal Care" ; घर और निजी देखभाल
+
+INSERT_UPDATE CMSNavigationEntry; uid[unique = true]                      ; $contentCV[unique = true] ; name                   ; navigationNode(uid, $contentCV)    ; item(CMSLinkComponent.uid, CMSLinkComponent.$contentCV)
+                                ; OrdersNavNodeEntry                      ;                           ; "Orders"               ; OrdersNavNode                      ; OrdersLink
+                                ; WishListNavNodeEntry                    ;                           ; "Wish list"            ; WishListNavNode                    ; WishListLink
+                                ; AddressBookNavNodeEntry                 ;                           ; "Addresses"            ; AddressBookNavNode                 ; AddressBookLink
+                                ; PaymentDetailsNavNodeEntry              ;                           ; "Payment methods"      ; PaymentDetailsNavNode              ; PaymentDetailsLink
+                                ; ProfileNavNodeEntry                     ;                           ; "Personal details"     ; ProfileNavNode                     ; ProfileLink
+                                ; EmailNavNodeEntry                       ;                           ; "E-mail address"       ; EmailNavNode                       ; EmailLink
+                                ; PasswordNavNodeEntry                    ;                           ; "Password"             ; PasswordNavNode                    ; PasswordLink
+                                ; ConsentsNavNodeEntry                    ;                           ; "Consents"             ; ConsentsNavNode                    ; ConsentsLink
+                                ; CloseAccountNavNodeEntry                ;                           ; "Close the account"    ; CloseAccountNavNode                ; CloseAccountLink
+                                ; SignOutNavNodeEntry                     ;                           ; "Sign out"             ; SignOutNavNode                     ; SignOutLink
+                                ; ContactNavNodeEntry                     ;                           ; "Contact"              ; ContactNavNode                     ; ContactLink
+                                ; FaqNavNodeEntry                         ;                           ; "Help"                 ; FaqNavNode                         ; FaqLink
+                                ; TermsNavNodeEntry                       ;                           ; "Terms"                ; TermsNavNode                       ; TermsLink
+                                ; Category-fruits-vegetables-NavNodeEntry ;                           ; "Fruits & Vegetables"  ; Category-fruits-vegetables-NavNode ; Category-fruits-vegetables
+                                ; Category-dairy-eggs-NavNodeEntry        ;                           ; "Dairy, Bread & Eggs"  ; Category-dairy-eggs-NavNode        ; Category-dairy-eggs
+                                ; Category-staples-NavNodeEntry           ;                           ; "Atta, Rice & Dal"     ; Category-staples-NavNode           ; Category-staples
+                                ; Category-spices-oils-NavNodeEntry       ;                           ; "Masala, Oil & Ghee"   ; Category-spices-oils-NavNode       ; Category-spices-oils
+                                ; Category-snacks-NavNodeEntry            ;                           ; "Snacks & Sweets"      ; Category-snacks-NavNode            ; Category-snacks
+                                ; Category-drinks-NavNodeEntry            ;                           ; "Tea, Coffee & Drinks" ; Category-drinks-NavNode            ; Category-drinks
+                                ; Category-sauces-NavNodeEntry            ;                           ; "Pickles & Sauces"     ; Category-sauces-NavNode            ; Category-sauces
+                                ; Category-home-care-NavNodeEntry         ;                           ; "Home & Personal Care" ; Category-home-care-NavNode         ; Category-home-care
+
+INSERT_UPDATE NavigationComponent; $contentCV[unique = true] ; uid[unique = true] ; name       ; navigationNode(uid, $contentCV)
+                                 ;                           ; MyAccountComponent ; My account ; MyAccountNavNode
+
+INSERT_UPDATE CategoryNavigationComponent; $contentCV[unique = true] ; uid[unique = true]   ; name       ; navigationNode(uid, $contentCV) ; wrapAfter
+                                         ;                           ; CategoryNavComponent ; Categories ; CategoryNavNode                 ; 10
+
+INSERT_UPDATE FooterNavigationComponent; $contentCV[unique = true] ; uid[unique = true]        ; name   ; navigationNode(uid, $contentCV) ; wrapAfter ; showLanguageCurrency ; notice[lang = en]     ; notice[lang = hi]
+                                       ;                           ; FooterNavigationComponent ; Footer ; FooterNavNode                   ; 4         ; false                ; Groczy, a sample shop ; Groczy, एक नमूना दुकान

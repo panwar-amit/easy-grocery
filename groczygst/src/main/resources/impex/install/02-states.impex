@@ -1,0 +1,42 @@
+# The states and union territories of India (ISO 3166-2:IN). The state of the delivery address decides how the tax is split.
+
+INSERT_UPDATE Country; isocode[unique = true]; active[default = true]
+                     ; IN
+
+INSERT_UPDATE Region; country(isocode)[default = IN, unique = true]; isocode[unique = true]; isocodeShort; name[lang = en]; active[default = true]
+; ; IN-AN ; AN ; Andaman and Nicobar Islands
+; ; IN-AP ; AP ; Andhra Pradesh
+; ; IN-AR ; AR ; Arunachal Pradesh
+; ; IN-AS ; AS ; Assam
+; ; IN-BR ; BR ; Bihar
+; ; IN-CH ; CH ; Chandigarh
+; ; IN-CG ; CG ; Chhattisgarh
+; ; IN-DH ; DH ; Dadra and Nagar Haveli and Daman and Diu
+; ; IN-DL ; DL ; Delhi
+; ; IN-GA ; GA ; Goa
+; ; IN-GJ ; GJ ; Gujarat
+; ; IN-HR ; HR ; Haryana
+; ; IN-HP ; HP ; Himachal Pradesh
+; ; IN-JK ; JK ; Jammu and Kashmir
+; ; IN-JH ; JH ; Jharkhand
+; ; IN-KA ; KA ; Karnataka
+; ; IN-KL ; KL ; Kerala
+; ; IN-LA ; LA ; Ladakh
+; ; IN-LD ; LD ; Lakshadweep
+; ; IN-MP ; MP ; Madhya Pradesh
+; ; IN-MH ; MH ; Maharashtra
+; ; IN-MN ; MN ; Manipur
+; ; IN-ML ; ML ; Meghalaya
+; ; IN-MZ ; MZ ; Mizoram
+; ; IN-NL ; NL ; Nagaland
+; ; IN-OD ; OD ; Odisha
+; ; IN-PY ; PY ; Puducherry
+; ; IN-PB ; PB ; Punjab
+; ; IN-RJ ; RJ ; Rajasthan
+; ; IN-SK ; SK ; Sikkim
+; ; IN-TN ; TN ; Tamil Nadu
+; ; IN-TS ; TS ; Telangana
+; ; IN-TR ; TR ; Tripura
+; ; IN-UP ; UP ; Uttar Pradesh
+; ; IN-UK ; UK ; Uttarakhand
+; ; IN-WB ; WB ; West Bengal

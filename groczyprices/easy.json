@@ -1,0 +1,24 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczyprices",
+    "name": "Groczy Prices",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "The prices of the sample products in rupees, GST included. Replace it with the prices of your ERP system.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczyprices/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "prices"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczysite",
+            "com.github.panwaramit.easy:groczypublish"
+        ]
+    },
+    "requiredForStartup": false
+}

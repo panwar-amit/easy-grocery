@@ -1,0 +1,8 @@
+REMOVE EasyRest; name[unique = true]
+; groczyGstCart
+; groczyGstOrder
+
+REMOVE EasyRestGroup; name[unique = true]
+; Groczy GST
+
+# The bands, the states and the HSN codes stay: products, addresses and orders use them.

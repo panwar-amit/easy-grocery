@@ -1,0 +1,27 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczystock",
+    "name": "Groczy Stock",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "A sample warehouse in Bengaluru and the stock of the sample products. Replace it with the stock of your warehouse system.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczystock/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "stock"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczysite",
+            "com.github.panwaramit.easy:groczypublish"
+        ],
+        "commerce": [
+            "warehousing"
+        ]
+    },
+    "requiredForStartup": false
+}

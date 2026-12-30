@@ -1,0 +1,59 @@
+# Groczy: an Indian grocery store for SAP Commerce
+
+A grocery store beside the stores that you have already: prices in rupees with GST, English and Hindi, delivery in India. It is made of small extensions for the [Easy Extension Framework](https://sap.github.io/easy-extension-framework), so you install, change or replace each part in a running system, **without a build or a new deployment**.
+
+| Extension | Brings | Needs | Replace it when |
+|---|---|---|---|
+| [groczygst](groczygst/README.md) | The GST bands and the tax of each cart and order | | |
+| [groczysite](groczysite/README.md) | The site, the store and empty catalogs | `groczygst` | |
+| [groczypublish](groczypublish/README.md) | The job that puts catalogs online and builds the search | `groczysite` | |
+| [groczyproducts](groczyproducts/README.md) | 66 sample products in 8 categories, with pictures | `groczypublish` | products come from a PIM system |
+| [groczyprices](groczyprices/README.md) | Their prices | `groczypublish` | prices come from an ERP system |
+| [groczystock](groczystock/README.md) | A warehouse and their stock | `groczypublish` | stock comes from a warehouse system |
+| [groczydelivery](groczydelivery/README.md) | Standard and express delivery | `groczysite` | a carrier decides |
+| [groczysearch](groczysearch/README.md) | Search, filters and sorting with Solr | `groczypublish` | another search is used |
+| [groczycontent](groczycontent/README.md) | Pages, menus and texts for a Spartacus storefront | `groczypublish` | |
+| [groczyfeatured](groczyfeatured/README.md) | Which products the start page shows | `groczycontent`, `groczyproducts` | products come from elsewhere |
+
+Prices, stock, delivery and search do not need the sample products: they name a product by its code only.
+
+> **This is a sample shop.** Products, prices, stock and the address of the warehouse are invented. The payment is SAP's mock, no money moves. Have a tax adviser check the HSN codes and bands before you sell.
+
+## Install
+
+You need SAP Commerce 2211 with the Easy Extension Framework. Import this ImpEx in the administration console, or create the same entry in Backoffice under Easy Repositories:
+
+```
+INSERT_UPDATE EasyGitRepository; code[unique = true] ; name   ; url                                                  ; branch
+                               ; easy-grocery        ; Groczy ; https://github.com/panwar-amit/easy-grocery.git ; main
+```
+
+[Update the repository](https://sap.github.io/easy-extension-framework/latest/updating-the-repository/). Then [install](https://sap.github.io/easy-extension-framework/latest/installing-an-easy-extension/) the extensions in the order of the table. The framework refuses an extension while one that it needs is missing.
+
+About half a minute after the last one, the shop is online: `https://<server>/occ/v2/groczy/products/search?query=dal`.
+
+In a cluster, one node needs the node group `integration`. Without it the framework skips the ImpEx of an extension. For one node: `cluster.node.groups=integration`.
+
+## Change or replace one part
+
+- **A new version:** update the repository and install that one extension again. Its data is imported again and overwrites the same items. A *reload* takes the code and properties again, but imports **no data**.
+- **An integration instead:** [uninstall](https://sap.github.io/easy-extension-framework/latest/uninstalling-an-easy-extension/) the extension and let your integration write the same items. Each guide says what stays and what the others expect. After a change of products or pages, run the job `groczyPublish`.
+
+## Build and test
+
+The repository is a Gradle project with the [easy-gradle-plugin](https://plugins.gradle.org/plugin/io.github.yannickrobin.easy-gradle-plugin). You need Java 21 and a local SAP Commerce that is built and has the Easy Extension Framework. Say once where it is, in `~/.gradle/gradle.properties`. **Never commit a key.**
+
+```properties
+sap.commerce.easy.platform.home=/path/to/hybris
+```
+
+```bash
+./gradlew test                                        # the arithmetic of the tax, and the publishing
+python3 tools/check_store.py https://localhost:9002   # search, pages and the tax of carts in a running shop
+```
+
+The second one makes carts of anonymous customers and places no order. For sandbox shops only.
+
+## Licence
+
+[Apache 2.0](LICENSE)

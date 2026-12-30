@@ -1,0 +1,25 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczyfeatured",
+    "name": "Groczy Featured Products",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Which of the sample products the start page shows. Replace it when your products come from elsewhere.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczyfeatured/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "content"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczycontent",
+            "com.github.panwaramit.easy:groczyproducts",
+            "com.github.panwaramit.easy:groczypublish"
+        ]
+    },
+    "requiredForStartup": false
+}

@@ -1,0 +1,7 @@
+# Staff can start this job in Backoffice too, after a change in the Staged catalogs.
+
+INSERT_UPDATE ServicelayerJob; code[unique = true] ; springId
+                             ; groczyPublishJob    ; groczyPublishJob
+
+INSERT_UPDATE EasyCronJob; code[unique = true] ; job(code)        ; sessionUser(uid) ; sessionLanguage(isocode) ; sessionCurrency(isocode) ; active ; configuration
+                         ; groczyPublish       ; groczyPublishJob ; admin            ; en                       ; INR                      ; true   ; "{""catalogs"": [""groczyProductCatalog"", ""groczyContentCatalog""], ""index"": ""groczyIndex""}"

@@ -1,0 +1,21 @@
+# The Indian rupee and the catalogs. Other extensions fill the catalogs.
+
+INSERT_UPDATE Currency; isocode[unique = true] ; symbol ; digits ; conversion ; active ; base  ; name[lang = en] ; name[lang = hi]
+                      ; INR                    ; ₹      ; 2      ; 1          ; true   ; false ; Indian Rupee    ; भारतीय रुपया
+
+INSERT_UPDATE Catalog; id[unique = true]    ; name[lang = en] ; name[lang = hi]
+                     ; groczyProductCatalog ; Groczy Products ; Groczy उत्पाद
+
+INSERT_UPDATE ContentCatalog; id[unique = true]    ; name[lang = en] ; name[lang = hi]
+                            ; groczyContentCatalog ; Groczy Pages    ; Groczy पेज
+
+INSERT_UPDATE CatalogVersion; catalog(id)[unique = true] ; version[unique = true] ; active ; languages(isocode) ; readPrincipals(uid)[mode = append] ; writePrincipals(uid)[mode = append]
+                            ; groczyProductCatalog       ; Staged                 ; false  ; en,hi              ; employeegroup                      ;
+                            ; groczyProductCatalog       ; Online                 ; true   ; en,hi              ; employeegroup                      ;
+                            ; groczyContentCatalog       ; Staged                 ; false  ; en,hi              ;                                    ; cmsmanagergroup
+                            ; groczyContentCatalog       ; Online                 ; true   ; en,hi              ; cmsmanagergroup                    ;
+
+# Promotions work for these products too
+INSERT_UPDATE CatalogVersionToRuleEngineContextMapping; context(name)[unique = true] ; catalogVersion(catalog(id), version)[unique = true]
+                                                      ; promotions-context           ; groczyProductCatalog:Online
+                                                      ; promotions-preview-context   ; groczyProductCatalog:Staged

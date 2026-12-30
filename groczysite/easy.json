@@ -1,0 +1,29 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczysite",
+    "name": "Groczy Site",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "The site and the store of Groczy: rupees, English and Hindi, and empty catalogs for others to fill.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczysite/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "site"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczygst"
+        ],
+        "commerce": [
+            "commerceservices",
+            "cms2",
+            "promotionengineservices",
+            "warehousing"
+        ]
+    },
+    "requiredForStartup": false
+}

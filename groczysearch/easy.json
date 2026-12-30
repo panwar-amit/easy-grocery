@@ -1,0 +1,28 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczysearch",
+    "name": "Groczy Search",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Search, filters and sorting for Groczy, in English and Hindi, with Solr.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczysearch/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "search"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczysite",
+            "com.github.panwaramit.easy:groczypublish"
+        ],
+        "commerce": [
+            "commerceservices",
+            "solrfacetsearch"
+        ]
+    },
+    "requiredForStartup": false
+}

@@ -1,0 +1,7 @@
+# Empty carousels are not shown
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version[default = 'Staged'])[default = 'groczyContentCatalog:Staged']
+
+UPDATE ProductCarouselComponent; $contentCV[unique = true] ; uid[unique = true] ; products(code)
+                               ;                           ; FreshCarousel      ;
+                               ;                           ; StaplesCarousel    ;

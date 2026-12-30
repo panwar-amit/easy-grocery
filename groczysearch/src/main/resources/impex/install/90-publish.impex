@@ -1,0 +1,4 @@
+# Builds the index, once, right after the installation. A task runs on one node only, and is gone when it is done.
+
+INSERT Task; runnerBean          ; contextItem(EasyCronJob.code) ; executionTimeMillis ; executionHourMillis ; expirationTimeMillis
+           ; groczyPublishRunner ; groczyPublish                 ; 0                   ; 0                   ; 4102444800000

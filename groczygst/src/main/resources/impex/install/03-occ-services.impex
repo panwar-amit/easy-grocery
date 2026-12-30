@@ -1,0 +1,8 @@
+INSERT_UPDATE EasyRestGroup; name[unique = true]
+                           ; Groczy GST
+
+# As in the rest of OCC, guests have no sign-in. For addresses with users and carts, SAP's own filters check that both belong to the
+# caller. The service for orders looks for the order among those of that user.
+INSERT_UPDATE EasyRest; name[unique = true]; easyRestGroup(name); path[unique = true]; method(code)[unique = true]; format(code); contentType(code); authenticationMethod(code); type(code); csrf; cacheControl(code); springBean; swaggerSummary
+; groczyGstCart ; Groczy GST ; {baseSiteId}/users/{userId}/carts/{cartId}/easy/gst ; GET ; NONE ; JSON ; NONE ; EASY_REST_OCC ; false ; NO_STORE ; groczyGstCartController ; The tax of a cart by band
+; groczyGstOrder ; Groczy GST ; {baseSiteId}/users/{userId}/orders/{code}/easy/gst ; GET ; NONE ; JSON ; NONE ; EASY_REST_OCC ; false ; NO_STORE ; groczyGstOrderController ; The tax of an order by band

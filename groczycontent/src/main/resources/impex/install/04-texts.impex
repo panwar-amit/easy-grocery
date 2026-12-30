@@ -1,0 +1,45 @@
+# Pictures and texts. The drawings are made for Groczy.
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version[default = 'Staged'])[default = 'groczyContentCatalog:Staged']
+
+$media = @media[translator = de.hybris.platform.impex.jalo.media.MediaDataTranslator]
+$pictures = $extensionPath/src/main/resources/pictures
+
+INSERT_UPDATE Media; $contentCV[unique = true] ; code[unique = true] ; $media                    ; mime[default = image/svg+xml] ; realfilename    ; altText ; folder(qualifier)[default = images]
+                   ;                           ; groczy-logo         ; $pictures/logo.png        ; image/png                     ; logo.png        ; Groczy  ;
+                   ;                           ; groczy-hero         ; $pictures/hero.svg        ;                               ; hero.svg        ;         ;
+                   ;                           ; groczy-TileFruits   ; $pictures/TileFruits.svg  ;                               ; TileFruits.svg  ;         ;
+                   ;                           ; groczy-TileDairy    ; $pictures/TileDairy.svg   ;                               ; TileDairy.svg   ;         ;
+                   ;                           ; groczy-TileStaples  ; $pictures/TileStaples.svg ;                               ; TileStaples.svg ;         ;
+                   ;                           ; groczy-TileSpices   ; $pictures/TileSpices.svg  ;                               ; TileSpices.svg  ;         ;
+                   ;                           ; groczy-TileSnacks   ; $pictures/TileSnacks.svg  ;                               ; TileSnacks.svg  ;         ;
+                   ;                           ; groczy-TileDrinks   ; $pictures/TileDrinks.svg  ;                               ; TileDrinks.svg  ;         ;
+                   ;                           ; groczy-TileSauces   ; $pictures/TileSauces.svg  ;                               ; TileSauces.svg  ;         ;
+                   ;                           ; groczy-TileHome     ; $pictures/TileHome.svg    ;                               ; TileHome.svg    ;         ;
+
+INSERT_UPDATE SimpleBannerComponent; $contentCV[unique = true] ; uid[unique = true] ; name ; media(code, $contentCV)[lang = en] ; media(code, $contentCV)[lang = hi] ; urlLink
+                                   ;                           ; SiteLogoComponent  ; Logo ; groczy-logo                        ; groczy-logo                        ; /
+
+INSERT_UPDATE BannerComponent; $contentCV[unique = true] ; uid[unique = true] ; name                   ; media(code, $contentCV)[lang = en] ; media(code, $contentCV)[lang = hi] ; urlLink              ; headline[lang = en]                   ; headline[lang = hi]              ; content[lang = en]      ; content[lang = hi]
+                             ;                           ; HeroBanner         ; Start banner           ; groczy-hero                        ; groczy-hero                        ; /c/fruits-vegetables ; Fresh from the market to your kitchen ; मंडी से ताज़ा, सीधे आपकी रसोई तक ; Free delivery from ₹499 ; ₹499 से मुफ़्त डिलीवरी
+                             ;                           ; TileFruits         ; "Fruits & Vegetables"  ; groczy-TileFruits                  ; groczy-TileFruits                  ; /c/fruits-vegetables ; "Fruits & Vegetables"                 ; फल और सब्ज़ियाँ                  ;                         ;
+                             ;                           ; TileDairy          ; "Dairy, Bread & Eggs"  ; groczy-TileDairy                   ; groczy-TileDairy                   ; /c/dairy-eggs        ; "Dairy, Bread & Eggs"                 ; दूध, रोटी और अंडे                ;                         ;
+                             ;                           ; TileStaples        ; "Atta, Rice & Dal"     ; groczy-TileStaples                 ; groczy-TileStaples                 ; /c/staples           ; "Atta, Rice & Dal"                    ; आटा, चावल और दाल                 ;                         ;
+                             ;                           ; TileSpices         ; "Masala, Oil & Ghee"   ; groczy-TileSpices                  ; groczy-TileSpices                  ; /c/spices-oils       ; "Masala, Oil & Ghee"                  ; मसाले, तेल और घी                 ;                         ;
+                             ;                           ; TileSnacks         ; "Snacks & Sweets"      ; groczy-TileSnacks                  ; groczy-TileSnacks                  ; /c/snacks            ; "Snacks & Sweets"                     ; नमकीन और मिठाई                   ;                         ;
+                             ;                           ; TileDrinks         ; "Tea, Coffee & Drinks" ; groczy-TileDrinks                  ; groczy-TileDrinks                  ; /c/drinks            ; "Tea, Coffee & Drinks"                ; चाय, कॉफ़ी और पेय                ;                         ;
+                             ;                           ; TileSauces         ; "Pickles & Sauces"     ; groczy-TileSauces                  ; groczy-TileSauces                  ; /c/sauces            ; "Pickles & Sauces"                    ; अचार और सॉस                      ;                         ;
+                             ;                           ; TileHome           ; "Home & Personal Care" ; groczy-TileHome                    ; groczy-TileHome                    ; /c/home-care         ; "Home & Personal Care"                ; घर और निजी देखभाल                ;                         ;
+
+INSERT_UPDATE CMSParagraphComponent; $contentCV[unique = true] ; uid[unique = true] ; name            ; content[lang = en]                                           ; content[lang = hi]
+                                   ;                           ; SearchEmptyText    ; SearchEmptyText ; "<h2>We found nothing for that</h2><p>Try a shorter word, or look through the categories above.</p>" ; "<h2>इसके लिए कुछ नहीं मिला</h2><p>छोटा शब्द आज़माएँ, या ऊपर की श्रेणियाँ देखें।</p>"
+                                   ;                           ; EmptyCartText      ; EmptyCartText   ; "<h2>Your basket is empty</h2><p>Vegetables, dal, chai: find what your kitchen needs.</p>" ; "<h2>आपकी टोकरी ख़ाली है</h2><p>सब्ज़ी, दाल, चाय: अपनी रसोई की ज़रूरतें ढूँढें।</p>"
+                                   ;                           ; ContactText        ; ContactText     ; "<h2>Contact</h2><p>This is a sample shop. Write here how customers reach you.</p>" ; "<h2>संपर्क</h2><p>यह एक नमूना दुकान है। यहाँ लिखें कि ग्राहक आपसे कैसे संपर्क करें।</p>"
+                                   ;                           ; FaqText            ; FaqText         ; "<h2>Questions and answers</h2><h3>Are the prices with tax?</h3><p>Yes. Each price includes GST. The checkout shows how much.</p><h3>What does delivery cost?</h3><p>₹40, and nothing from ₹499. Express delivery costs ₹79.</p>" ; "<h2>सवाल और जवाब</h2><h3>क्या कीमतों में टैक्स शामिल है?</h3><p>हाँ। हर कीमत में जीएसटी शामिल है। चेकआउट में राशि दिखती है।</p><h3>डिलीवरी का ख़र्च कितना है?</h3><p>₹40, और ₹499 से मुफ़्त। एक्सप्रेस डिलीवरी ₹79 है।</p>"
+                                   ;                           ; TermsText          ; TermsText       ; "<h2>Terms</h2><p>This is a sample shop. Put your own terms here before you sell.</p>" ; "<h2>शर्तें</h2><p>यह एक नमूना दुकान है। बेचने से पहले यहाँ अपनी शर्तें लिखें।</p>"
+                                   ;                           ; NotFoundText       ; NotFoundText    ; "<h2>This page does not exist</h2><p><a href=""/"">Go to the start page</a></p>" ; "<h2>यह पेज मौजूद नहीं है</h2><p><a href=""/"">मुख्य पेज पर जाएँ</a></p>"
+
+# Empty carousels are not shown. Which products are in them is not said here, see groczyfeatured.
+INSERT_UPDATE ProductCarouselComponent; $contentCV[unique = true] ; uid[unique = true] ; name             ; scroll(code)[default = allVisible] ; popup[default = false] ; title[lang = en] ; title[lang = hi]
+                                      ;                           ; FreshCarousel      ; Fresh today      ;                                    ;                        ; Fresh today      ; आज का ताज़ा
+                                      ;                           ; StaplesCarousel    ; For your kitchen ;                                    ;                        ; For your kitchen ; आपकी रसोई के लिए

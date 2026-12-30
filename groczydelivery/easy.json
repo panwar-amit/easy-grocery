@@ -1,0 +1,23 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczydelivery",
+    "name": "Groczy Delivery",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Delivery in India: standard, free from Rs 499, and express. Replace it with the delivery of your carrier.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczydelivery/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "delivery"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczysite"
+        ]
+    },
+    "requiredForStartup": false
+}

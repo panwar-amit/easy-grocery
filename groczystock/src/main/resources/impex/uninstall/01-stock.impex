@@ -1,0 +1,4 @@
+# The warehouse serves the store no longer, so a replacement starts with its own. It stays with its stock levels: parcels use them.
+
+REMOVE BaseStore2WarehouseRel; source(uid)[unique = true]; target(code)[unique = true]
+; groczy ; groczy-bengaluru

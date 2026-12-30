@@ -1,0 +1,4 @@
+# The site has no search until another extension gives it one
+
+UPDATE CMSSite; uid[unique = true]; solrFacetSearchConfiguration(name)
+; groczy ; 

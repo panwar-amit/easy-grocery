@@ -1,0 +1,28 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczygst",
+    "name": "Groczy GST",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Indian goods and services tax: tax bands, HSN codes, and the split into CGST, SGST and IGST.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczygst/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "tax",
+        "india"
+    ],
+    "requires": {
+        "commerce": [
+            "easyrest",
+            "easyrestocc",
+            "commerceservices",
+            "commercefacades",
+            "easytype"
+        ]
+    },
+    "requiredForStartup": true
+}

@@ -1,0 +1,28 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczyproducts",
+    "name": "Groczy Products",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Categories and sample products of Groczy with pictures, HSN codes and GST bands. No prices and no stock.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczyproducts/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "products"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczygst",
+            "com.github.panwaramit.easy:groczysite",
+            "com.github.panwaramit.easy:groczypublish"
+        ],
+        "commerce": [
+            "commerceservices"
+        ]
+    },
+    "requiredForStartup": false
+}

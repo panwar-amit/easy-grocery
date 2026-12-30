@@ -1,0 +1,19 @@
+# The state of the warehouse is also the state of the seller for the tax, see groczygst.sellerState
+
+INSERT_UPDATE Vendor; code[unique = true] ; name[lang = en]
+                    ; groczy              ; Groczy
+
+INSERT_UPDATE Warehouse; code[unique = true] ; name[lang = en]  ; name[lang = hi] ; vendor(code)[default = groczy] ; default[default = false]
+                       ; groczy-bengaluru    ; Groczy Bengaluru ; Groczy बेंगलुरु ;                                ;
+
+INSERT_UPDATE PointOfService; name[unique = true] ; type(code) ; latitude ; longitude ; geocodeTimestamp[dateformat = yyyy-MM-dd] ; basestore(uid) ; warehouses(code)
+                            ; groczy-bengaluru    ; WAREHOUSE  ; 12.9716  ; 77.5946   ; 2026-12-30                                ; groczy         ; groczy-bengaluru
+
+INSERT_UPDATE Address; &address  ; owner(PointOfService.name)[unique = true] ; streetname    ; streetnumber ; town      ; postalcode ; region(isocode) ; country(isocode)
+                     ; warehouse ; groczy-bengaluru                          ; Sample Street ; 1            ; Bengaluru ; 560001     ; IN-KA           ; IN
+
+UPDATE PointOfService; name[unique = true] ; address(&address)
+                     ; groczy-bengaluru    ; warehouse
+
+INSERT_UPDATE BaseStore2WarehouseRel; source(uid)[unique = true] ; target(code)[unique = true]
+                                    ; groczy                     ; groczy-bengaluru

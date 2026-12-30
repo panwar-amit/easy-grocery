@@ -1,0 +1,27 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczypublish",
+    "name": "Groczy Publish",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "The job that puts the catalogs of Groczy online and refreshes its search.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczypublish/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "publish"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczysite"
+        ],
+        "commerce": [
+            "commerceservices",
+            "solrfacetsearch"
+        ]
+    },
+    "requiredForStartup": false
+}
