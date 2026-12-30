@@ -146,6 +146,18 @@ for lang in ("en", "hi"):
     for path, key in (("countries", "countries"), ("countries/IN/regions", "regions"), ("titles", "titles"), ("cardtypes", "cardTypes")):
         choices = call("GET", path, lang=lang, **({"type": "SHIPPING"} if path == "countries" else {})).get(key, [])
         check(f"each choice in {path} has a name in {lang}", choices and all(c.get("name") for c in choices), [c for c in choices if not c.get("name")][:3])
+codes = [p["code"] for p in everything["products"]]
+details = {}
+for start in range(0, len(codes), 50):
+    details |= {d["code"]: d for d in call("GET", "easy/product-details", codes=",".join(codes[start:start + 50]), lang="hi", curr="INR").get("products", [])}
+prices = {p["code"]: Decimal(str(p["price"]["value"])) for p in everything["products"]}
+check("each product has a price per unit, with the unit in Hindi", len(details) == len(codes) and all(any("\u0900" <= c <= "\u097f" for c in d.get("unitPrice", {}).get("unit", "")) for d in details.values()), list(details.items())[:2])
+atta = details.get("atta-5kg", {})
+check("5 kg of atta cost five times the price of a kilo", Decimal(str(atta.get("unitPrice", {}).get("value", 0))) * 5 == prices["atta-5kg"], atta)
+check("eggs are not vegetarian and are an allergen", (details.get("eggs-6", {}).get("diet"), details.get("eggs-6", {}).get("allergens")) == ("nonveg", ["egg"]), details.get("eggs-6"))
+check("missing allergens stay missing, and none is none", "allergens" not in details.get("mango-pickle-400g", {"allergens": 0}) and details.get("salt-1kg", {}).get("allergens") == [], details.get("mango-pickle-400g"))
+check("soap has no vegetarian mark", "diet" not in details.get("soap-4x100g", {"diet": 0}), details.get("soap-4x100g"))
+check("the details of nothing are an error", "products" not in call("GET", "easy/product-details", codes=""))
 guid = cart({"atta-5kg": 1}, "IN-KA", "groczy-standard")
 form = call("GET", f"users/anonymous/carts/{guid}/payment/sop/request", responseUrl="https://example.com", fields="FULL")
 check("the card form knows where to go", str(form.get("postUrl", "")).startswith("http"), form)

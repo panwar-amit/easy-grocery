@@ -1,0 +1,83 @@
+{
+  "itemtypes": [
+    {
+      "code": "Product",
+      "autocreate": "false",
+      "generate": "false",
+      "attributes": [
+        {
+          "qualifier": "groczyDiet",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Diet: veg, nonveg or vegan"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_groczydiet"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "false",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "groczyAllergens",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Allergens, with commas, or none"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_groczyallergens"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "false",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "groczyShelfLifeDays",
+          "type": "java.lang.Integer",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Days that it keeps after delivery, at least"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_groczyshelflifedays"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "false",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        }
+      ]
+    }
+  ]
+}

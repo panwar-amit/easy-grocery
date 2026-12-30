@@ -1,0 +1,29 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczysampledetails",
+    "name": "Groczy Sample Details",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Made-up contents, diets, allergens and shelf lives for the sample products of Groczy.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczysampledetails/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "products",
+        "sample"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczydetails",
+            "com.github.panwaramit.easy:groczyproducts",
+            "com.github.panwaramit.easy:groczypublish"
+        ],
+        "commerce": [
+            "commerceservices"
+        ]
+    },
+    "requiredForStartup": false
+}

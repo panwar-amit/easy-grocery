@@ -1,0 +1,8 @@
+# What a price is compared by. Own units, so that those of your other shops stay as they are.
+# One kind: the pack says how much of the unit is in it, so nothing is converted.
+
+INSERT_UPDATE Unit; unitType[unique = true]; code[unique = true]; conversion; name[lang = en]; name[lang = hi]
+                  ; groczy-content         ; groczy-kg          ; 1         ; kg             ; किलो
+                  ; groczy-content         ; groczy-l           ; 1         ; litre          ; लीटर
+                  ; groczy-content         ; groczy-m           ; 1         ; metre          ; मीटर
+                  ; groczy-content         ; groczy-piece       ; 1         ; piece          ; नग

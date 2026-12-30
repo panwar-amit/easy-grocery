@@ -4,6 +4,8 @@ import de.hybris.platform.cronjob.enums.CronJobResult
 import de.hybris.platform.cronjob.model.CronJobModel
 import de.hybris.platform.servicelayer.cronjob.CronJobService
 import de.hybris.platform.servicelayer.model.ModelService
+import de.hybris.platform.servicelayer.search.FlexibleSearchService
+import de.hybris.platform.servicelayer.search.SearchResult
 import de.hybris.platform.task.RetryLaterException
 import de.hybris.platform.task.TaskModel
 import de.hybris.platform.task.TaskService
@@ -15,7 +17,9 @@ class PublishRunnerTest extends Specification {
     static final Date INSTALLED = new Date(1_000_000L)
 
     def jobs = Mock(CronJobService)
-    def runner = new PublishRunner(cronJobService: jobs, modelService: Stub(ModelService))
+    def waiting = []
+    def search = Stub(FlexibleSearchService) { search(_) >> { Stub(SearchResult) { getResult() >> waiting } } }
+    def runner = new PublishRunner(cronJobService: jobs, modelService: Stub(ModelService), flexibleSearchService: search)
     def job = Stub(CronJobModel)
     def tasks = Stub(TaskService)
 
@@ -30,6 +34,28 @@ class PublishRunnerTest extends Specification {
         then:
         1 * jobs.isRunning(job) >> true
         0 * jobs.performCronJob(*_)
+        thrown(RetryLaterException)
+    }
+
+    def "of two orders at the same moment only the older one starts the job"() {
+        given: 'neither sees a running job'
+        job.getStartTime() >> new Date(INSTALLED.time - 10_000L)
+        def older = task()
+        def newer = task()
+        waiting << older
+
+        when:
+        runner.run(tasks, newer)
+
+        then:
+        0 * jobs.performCronJob(*_)
+        thrown(RetryLaterException)
+
+        when:
+        runner.run(tasks, older)
+
+        then:
+        1 * jobs.performCronJob(job, false)
         thrown(RetryLaterException)
     }
 

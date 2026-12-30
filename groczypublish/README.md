@@ -2,7 +2,7 @@
 
 Puts the catalogs online, products before the pages that show them, and then builds the search. The job is `groczyPublish`: start it in Backoffice (System > Background Processes > CronJobs) after a change in a Staged catalog, or after prices or stock changed.
 
-After the installation of an extension with data, it starts by itself, once. Several installations in a row wait for each other, and one run can serve them all. If it fails, it is tried again for a few minutes; after that the log says so.
+After the installation of an extension with data, it starts by itself, once. Several installations in a row wait for each other: the oldest one starts the job, and one run can serve them all. If it fails, it is tried again for a few minutes; after that the log says so.
 
 **Your own extension** gets the same with an ImpEx file that is the last one in its folder:
 

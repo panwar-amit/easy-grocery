@@ -32,7 +32,7 @@
       ]
     },
     {
-      "code": "AbstractOrderEntry",
+      "code": "OrderEntry",
       "autocreate": "false",
       "generate": "false",
       "attributes": [
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "code": "AbstractOrder",
+      "code": "Order",
       "autocreate": "false",
       "generate": "false",
       "attributes": [

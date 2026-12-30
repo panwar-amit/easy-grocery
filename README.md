@@ -6,6 +6,8 @@ A grocery store beside the stores that you have already: prices in rupees with G
 |---|---|---|---|
 | [groczygst](groczygst/README.md) | The GST bands and the tax of each cart and order | | |
 | [groczysite](groczysite/README.md) | The site, the store and empty catalogs | `groczygst` | |
+| [groczydetails](groczydetails/README.md) | Price per kilo, vegetarian mark, allergens and shelf life | | |
+| [groczysampledetails](groczysampledetails/README.md) | Made-up details for the sample products | `groczydetails`, `groczyproducts`, `groczypublish` | A PIM system |
 | [groczyhindi](groczyhindi/README.md) | Hindi names of states, titles and cards | `groczygst`, `groczysite` | |
 | [groczypublish](groczypublish/README.md) | The job that puts catalogs online and builds the search | `groczysite` | |
 | [groczyproducts](groczyproducts/README.md) | 66 sample products in 8 categories | `groczypublish` | products come from a PIM system |

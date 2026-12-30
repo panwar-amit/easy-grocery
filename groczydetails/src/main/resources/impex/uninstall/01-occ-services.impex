@@ -1,0 +1,7 @@
+REMOVE EasyRest; name[unique = true]
+; groczyProductDetails
+
+REMOVE EasyRestGroup; name[unique = true]
+; Groczy Product Details
+
+# The units stay: products use them.
