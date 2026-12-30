@@ -1,0 +1,4 @@
+# The storefront of Groczy shows no assistant any more. Other sites keep theirs.
+
+REMOVE ConsumedDestination; id[unique = true]                 ; destinationTarget(id)[unique = true]
+                          ; agentic-shopping-assistant-groczy ; agentic-commerce

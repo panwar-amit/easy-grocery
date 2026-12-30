@@ -1,0 +1,27 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczyassistant",
+    "name": "Groczy Shopping Assistant",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Gives the storefront of Groczy the shopping assistant of the extension agenticshoppingassistant.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczyassistant/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "assistant"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczysite",
+            "com.github.panwaramit.easy:agenticshoppingassistant"
+        ],
+        "commerce": [
+            "apiregistryservices"
+        ]
+    },
+    "requiredForStartup": false
+}

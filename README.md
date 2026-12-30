@@ -28,6 +28,7 @@ A grocery store beside the stores that you have already: prices in rupees with G
 | [groczypromotions](groczypromotions/README.md) | The promotion banners of the start page | `groczycontent`, `groczypublish` | a marketing tool brings them |
 | [groczyconsents](groczyconsents/README.md) | What customers may agree to, such as news by e-mail | `groczysite` | a consent tool is used |
 | [groczystorefront](groczystorefront/README.md) | Where the storefront runs | `groczysite` | |
+| [groczyassistant](groczyassistant/README.md) | The shopping assistant in the storefront | `groczysite`, and `agenticshoppingassistant` of [another repository](https://github.com/panwar-amit/intelligent-easy-extensions) | you want no assistant |
 | [groczypay](groczypay/README.md) | Online payment: checks it, places the order, pays back | `groczysite` | another checkout takes the money |
 | [groczypaytm](groczypaytm/README.md) | Paytm | `groczypay` | you have a contract with another provider |
 | [groczygooglepay](groczygooglepay/README.md) | Google Pay over UPI | `groczypay`, `groczypaytm` | |
@@ -56,7 +57,7 @@ In a cluster, one node needs the node group `integration`. Without it the framew
 
 ## The storefront
 
-Its pages are in this repository, its look and its functions are in seven [Spartacus libraries](https://github.com/panwar-amit/spartacus-libraries): `groczy-theme-sap` (colours and layout), `groczy-banners-sap` (tiles and banners), `groczy-gst-sap` (the GST statement in cart, checkout and order), `groczy-details-sap` (price per kilo, diet and allergens), `groczy-slots-sap` (delivery times), `groczy-substitutes-sap` (something similar for what is sold out) and `groczy-buy-again-sap` (what a customer has bought before). Each one can be left out or replaced.
+Its pages are in this repository, its look and its functions are in these [Spartacus libraries](https://github.com/panwar-amit/spartacus-libraries): `groczy-theme-sap` (colours and layout), `groczy-banners-sap` (tiles and banners), `groczy-gst-sap` (the GST statement in cart, checkout and order), `groczy-details-sap` (price per kilo, diet and allergens), `groczy-slots-sap` (delivery times), `groczy-substitutes-sap` (something similar for what is sold out), `groczy-buy-again-sap` (what a customer has bought before), `groczy-pay-sap` (Paytm and Google Pay) and `agentic-shopping-assistant-sap` (the shopping assistant). Each one can be left out or replaced.
 
 ## Change or replace one part
 

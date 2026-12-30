@@ -1,0 +1,7 @@
+# One more connection of agenticshoppingassistant, which has the services and the key. The ID ends with the ID of the site. The time is in milliseconds.
+
+UPDATE GenericItem[processor = de.hybris.platform.commerceservices.impex.impl.ConfigPropertyImportProcessor]; pk[unique = true]
+$url = $config-groczyassistant.url
+
+INSERT_UPDATE ConsumedDestination; id[unique = true]                 ; url  ; endpoint(id, version)         ; destinationTarget(id)[unique = true]; active; maxResponseTimeout
+                                 ; agentic-shopping-assistant-groczy ; $url ; agentic-shopping-assistant:v1 ; agentic-commerce                    ; true  ; 120000
