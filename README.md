@@ -28,13 +28,16 @@ A grocery store beside the stores that you have already: prices in rupees with G
 | [groczypromotions](groczypromotions/README.md) | The promotion banners of the start page | `groczycontent`, `groczypublish` | a marketing tool brings them |
 | [groczyconsents](groczyconsents/README.md) | What customers may agree to, such as news by e-mail | `groczysite` | a consent tool is used |
 | [groczystorefront](groczystorefront/README.md) | Where the storefront runs | `groczysite` | |
+| [groczypay](groczypay/README.md) | Online payment: checks it, places the order, pays back | `groczysite` | another checkout takes the money |
+| [groczypaytm](groczypaytm/README.md) | Paytm | `groczypay` | you have a contract with another provider |
+| [groczygooglepay](groczygooglepay/README.md) | Google Pay over UPI | `groczypay`, `groczypaytm` | |
 | [groczypayment](groczypayment/README.md) | SAP's mock payment, to try the checkout | `groczystorefront` | **before you sell:** a payment provider |
 | [groczysignin](groczysignin/README.md) | The public client with which customers sign in | `groczystorefront` | customers sign in elsewhere |
 | [groczyregistration](groczyregistration/README.md) | Registration with a code by e-mail | `groczycontent`, `groczysignin`, `groczyconsents`, `groczypublish` | customers register elsewhere |
 
 Prices, stock, delivery and search do not need the sample products: they name a product by its code only.
 
-> **This is a sample shop.** Products, prices, stock and the address of the warehouse are invented. The payment is SAP's mock, no money moves. Have a tax adviser check the HSN codes and bands before you sell.
+> **This is a sample shop.** Products, prices, stock and the address of the warehouse are invented. The card form is SAP's mock, no money moves. Paytm and Google Pay need your own merchant account and were not tried with a real one yet. Have a tax adviser check the HSN codes and bands before you sell.
 
 ## Install
 
@@ -75,6 +78,7 @@ sap.commerce.easy.platform.home=/path/to/hybris
 ```bash
 ./gradlew test                                        # the arithmetic of the tax, and the publishing
 python3 tools/check_store.py https://localhost:9002   # search, pages and the tax of carts in a running shop
+python3 tools/check_payment.py https://localhost:9002 # pays with a pretended Paytm, see tools/pretended_paytm.py
 ```
 
 The second one makes carts of anonymous customers and places no order. For sandbox shops only.

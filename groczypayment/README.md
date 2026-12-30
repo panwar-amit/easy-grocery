@@ -6,6 +6,6 @@ Lets you try the checkout. It sends the card form to SAP's mock, which accepts e
 
 The form goes to the address of the storefront ([groczystorefront](../groczystorefront/README.md)), which must pass `/acceleratorservices` on to SAP Commerce.
 
-UPI and cash on delivery, which many customers in India expect, are not part of it.
+For UPI, see [groczygooglepay](../groczygooglepay/README.md) and [groczypaytm](../groczypaytm/README.md). They work beside this one. Cash on delivery does not exist yet.
 
-**Uninstall:** nobody can pay by card until another extension sets `sop.post.url.groczy`.
+**Uninstall:** do it before you sell. The card form goes, if the shop has another way to pay online. Then no order comes without real money.

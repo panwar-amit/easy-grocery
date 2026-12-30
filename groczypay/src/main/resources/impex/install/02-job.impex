@@ -1,0 +1,9 @@
+# Asks for payments that no browser waits for any more, places their orders, and pays back
+INSERT_UPDATE ServicelayerJob; code[unique = true] ; springId
+                             ; groczyPay           ; groczyPayJob
+
+INSERT_UPDATE CronJob; code[unique = true] ; job(code) ; sessionLanguage(isoCode)[default = en]
+                     ; groczyPayCronJob    ; groczyPay ;
+
+INSERT_UPDATE Trigger; cronJob(code)[unique = true] ; cronExpression  ; active ; maxAcceptableDelay
+                     ; groczyPayCronJob             ; 0 0/5 * * * ?   ; true   ; -1

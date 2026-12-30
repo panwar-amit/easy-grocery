@@ -1,0 +1,7 @@
+REMOVE EasyRest; name[unique = true]
+               ; groczyPayMethods
+               ; groczyPayStart
+               ; groczyPayResult
+
+REMOVE EasyRestGroup; name[unique = true]
+                    ; Groczy Online Payment

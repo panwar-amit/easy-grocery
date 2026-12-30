@@ -1,0 +1,26 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczygooglepay",
+    "name": "Groczy Google Pay (UPI)",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Google Pay in India: the app opens on a phone, a QR code shows on a computer. The payment is over UPI, with Paytm.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczygooglepay/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "payment",
+        "google-pay",
+        "upi"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczypay",
+            "com.github.panwaramit.easy:groczypaytm"
+        ]
+    },
+    "requiredForStartup": true
+}

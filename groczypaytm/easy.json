@@ -1,0 +1,25 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczypaytm",
+    "name": "Groczy Paytm",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Paytm as a way to pay, and Paytm's services for UPI links and QR codes.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczypaytm/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "payment",
+        "paytm",
+        "upi"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczypay"
+        ]
+    },
+    "requiredForStartup": true
+}

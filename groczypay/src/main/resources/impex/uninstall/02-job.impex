@@ -1,0 +1,5 @@
+REMOVE CronJob; code[unique = true]
+              ; groczyPayCronJob
+
+REMOVE ServicelayerJob; code[unique = true]
+                      ; groczyPay

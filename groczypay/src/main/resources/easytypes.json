@@ -1,0 +1,638 @@
+{
+  "itemtypes": [
+    {
+      "code": "GroczyPayment",
+      "name": [
+        {
+          "lang": "en",
+          "value": "Online payment"
+        }
+      ],
+      "autocreate": "true",
+      "generate": "true",
+      "superType": "GenericItem",
+      "modelClassName": "GroczyPaymentModel",
+      "deployment": {
+        "table": "groczypayments",
+        "typecode": "28773"
+      },
+      "attributes": [
+        {
+          "qualifier": "code",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Number that the payment provider knows"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_code"
+          },
+          "modifiers": {
+            "unique": "true",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "cartGuid",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Cart"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_cartguid"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "site",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Site"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_site"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "language",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Language of the customer"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_language"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "method",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Paid with"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_method"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "amount",
+          "type": "java.lang.Long",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Amount in paise"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_amount"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "fingerprint",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "What was in the cart, as a hash"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_fingerprint"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "state",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "State"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_state"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "transaction",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Transaction of the payment provider"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_transaction"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "orderCode",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Order"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_ordercode"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "startedAt",
+          "type": "java.lang.Long",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Started, in milliseconds"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_startedat"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "checkedAt",
+          "type": "java.lang.Long",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Last asked for, in milliseconds"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_checkedat"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "nextCheckAt",
+          "type": "java.lang.Long",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Asked for again, in milliseconds"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_nextcheckat"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "note",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Why it is so"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_note"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "groczyPaymentCodeIdx",
+          "unique": "true",
+          "keys": [
+            {
+              "attribute": "code"
+            }
+          ]
+        },
+        {
+          "name": "groczyPaymentCartIdx",
+          "keys": [
+            {
+              "attribute": "cartGuid"
+            }
+          ]
+        },
+        {
+          "name": "groczyPaymentStateIdx",
+          "keys": [
+            {
+              "attribute": "state"
+            },
+            {
+              "attribute": "nextCheckAt"
+            }
+          ]
+        },
+        {
+          "name": "groczyPaymentOrderIdx",
+          "keys": [
+            {
+              "attribute": "orderCode"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GroczyPayBack",
+      "name": [
+        {
+          "lang": "en",
+          "value": "Money paid back"
+        }
+      ],
+      "autocreate": "true",
+      "generate": "true",
+      "superType": "GenericItem",
+      "modelClassName": "GroczyPayBackModel",
+      "deployment": {
+        "table": "groczypaybacks",
+        "typecode": "28774"
+      },
+      "attributes": [
+        {
+          "qualifier": "code",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Payment and reason"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_code"
+          },
+          "modifiers": {
+            "unique": "true",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "payment",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Online payment"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_payment"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "reason",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Reason"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_reason"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "amount",
+          "type": "java.lang.Long",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Amount in paise"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_amount"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "state",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "State"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_state"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "attempt",
+          "type": "java.lang.Integer",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Attempt"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_attempt"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "asked",
+          "type": "java.lang.Integer",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Asked so many times"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_asked"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "nextCheckAt",
+          "type": "java.lang.Long",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Asked for again, in milliseconds"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_nextcheckat"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "groczyPayBackCodeIdx",
+          "unique": "true",
+          "keys": [
+            {
+              "attribute": "code"
+            }
+          ]
+        },
+        {
+          "name": "groczyPayBackPaymentIdx",
+          "keys": [
+            {
+              "attribute": "payment"
+            }
+          ]
+        },
+        {
+          "name": "groczyPayBackStateIdx",
+          "keys": [
+            {
+              "attribute": "state"
+            },
+            {
+              "attribute": "nextCheckAt"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

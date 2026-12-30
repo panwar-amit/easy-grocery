@@ -1,0 +1,35 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczypay",
+    "name": "Groczy Online Payment",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Checks online payments with their provider, places the order when the money is there, and pays back what was not sold.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczypay/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "payment",
+        "upi"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczysite"
+        ],
+        "commerce": [
+            "easyrest",
+            "easyrestocc",
+            "easytype",
+            "payment",
+            "commerceservices",
+            "commercefacades",
+            "commercewebservicescommons",
+            "warehousing",
+            "yacceleratorordermanagement"
+        ]
+    },
+    "requiredForStartup": true
+}

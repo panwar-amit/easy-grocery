@@ -1,0 +1,9 @@
+INSERT_UPDATE EasyRestGroup; name[unique = true]
+                           ; Groczy Online Payment
+
+# As in the rest of OCC, guests have no sign-in. For addresses with users and carts, SAP's own filters check that both belong to the
+# caller. The result is asked for when the cart is gone already, so it needs the secret number of the payment and of the cart.
+INSERT_UPDATE EasyRest; name[unique = true]; easyRestGroup(name); path[unique = true]; method(code)[unique = true]; format(code); contentType(code); authenticationMethod(code); type(code); csrf; cacheControl(code); springBean; swaggerSummary
+; groczyPayMethods ; Groczy Online Payment ; {baseSiteId}/easy/pay ; GET ; NONE ; JSON ; NONE ; EASY_REST_OCC ; false ; NO_STORE ; groczyPayMethodsController ; How customers can pay online
+; groczyPayStart ; Groczy Online Payment ; {baseSiteId}/users/{userId}/carts/{cartId}/easy/pay ; POST ; JSON ; JSON ; NONE ; EASY_REST_OCC ; false ; NO_STORE ; groczyPayStartController ; Starts a payment for a cart
+; groczyPayResult ; Groczy Online Payment ; {baseSiteId}/easy/pay/result ; POST ; JSON ; JSON ; NONE ; EASY_REST_OCC ; false ; NO_STORE ; groczyPayResultController ; What became of a payment, with the order
