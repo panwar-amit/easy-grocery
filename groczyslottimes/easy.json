@@ -1,0 +1,25 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczyslottimes",
+    "name": "Groczy Delivery Times",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "The time windows of the standard and the express delivery, and how many orders each one takes.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczyslottimes/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "delivery",
+        "slots"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczydelivery",
+            "com.github.panwaramit.easy:groczyslots"
+        ]
+    },
+    "requiredForStartup": false
+}

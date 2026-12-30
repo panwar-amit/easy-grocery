@@ -185,5 +185,20 @@ check("standard delivery is free from 499", call("GET", f"users/anonymous/carts/
 guid = cart({"salt-1kg": 1}, "IN-KA", "groczy-standard")
 check("and costs 40 below", call("GET", f"users/anonymous/carts/{guid}", fields="FULL")["deliveryCost"]["value"] == 40)
 
+# Delivery slots
+slots = f"users/anonymous/carts/{guid}/easy/delivery-slots"
+offer = call("GET", slots)
+check("standard delivery offers days and times, and has chosen none", offer.get("needed") and offer["days"] and "selected" not in offer, offer)
+free = [(day["day"], window["code"]) for day in offer.get("days", []) for window in day["windows"] if window["available"]]
+if free:
+    day, code = free[-1]
+    held = call("PUT", slots, {"code": code, "day": day})
+    check("a chosen window is held", held.get("result") == "held" and held["selected"]["day"] == day and held["selected"]["code"] == code, held)
+    check("and is there when the customer comes back", call("GET", slots).get("selected", {}).get("code") == code)
+    check("a day that is not offered is refused", call("PUT", slots, {"code": code, "day": "2020-01-01"}).get("result") == "closed")
+call("PUT", f"users/anonymous/carts/{guid}/deliverymode", None, deliveryModeId="groczy-express")
+offer = call("GET", slots)
+check("express delivery has its own times, so the choice is open again", offer.get("needed") and "selected" not in offer, offer)
+
 print("all right" if not failed else f"{failed} wrong")
 sys.exit(bool(failed))

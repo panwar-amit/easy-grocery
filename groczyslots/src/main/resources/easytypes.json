@@ -1,0 +1,467 @@
+{
+  "itemtypes": [
+    {
+      "code": "GroczySlotWindow",
+      "name": [
+        {
+          "lang": "en",
+          "value": "Delivery window"
+        }
+      ],
+      "autocreate": "true",
+      "generate": "true",
+      "superType": "GenericItem",
+      "modelClassName": "GroczySlotWindowModel",
+      "deployment": {
+        "table": "groczyslotwindows",
+        "typecode": "28771"
+      },
+      "attributes": [
+        {
+          "qualifier": "code",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Code"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_code"
+          },
+          "modifiers": {
+            "unique": "true",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "deliveryMode",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Code of the delivery mode"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_deliverymode"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "startTime",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "From, such as 07:00"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_starttime"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "endTime",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Until, such as 10:00"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_endtime"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "firstDay",
+          "type": "java.lang.Integer",
+          "name": [
+            {
+              "lang": "en",
+              "value": "First day, counted from today"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_firstday"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "lastDay",
+          "type": "java.lang.Integer",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Last day, counted from today"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_lastday"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "closesHoursBefore",
+          "type": "java.lang.Integer",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Closes so many hours before it starts"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_closeshoursbefore"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "capacity",
+          "type": "java.lang.Integer",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Orders on each day, at most"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_capacity"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "active",
+          "type": "java.lang.Boolean",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Is offered"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_active"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "groczySlotWindowCodeIdx",
+          "unique": "true",
+          "keys": [
+            {
+              "attribute": "code"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GroczySlotBooking",
+      "name": [
+        {
+          "lang": "en",
+          "value": "Booked delivery window"
+        }
+      ],
+      "autocreate": "true",
+      "generate": "true",
+      "superType": "GenericItem",
+      "modelClassName": "GroczySlotBookingModel",
+      "deployment": {
+        "table": "groczyslotbookings",
+        "typecode": "28772"
+      },
+      "attributes": [
+        {
+          "qualifier": "cartGuid",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Cart"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_cartguid"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "orderCode",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Order. Empty: only held for a cart"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_ordercode"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "windowCode",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Delivery window"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_windowcode"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "deliveryDay",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Day, such as 2027-01-31"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_deliveryday"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "startTime",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "From"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_starttime"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "endTime",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Until"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_endtime"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "heldUntil",
+          "type": "java.lang.Long",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Held for the cart until, in milliseconds"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_helduntil"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "groczySlotCartIdx",
+          "unique": "true",
+          "keys": [
+            {
+              "attribute": "cartGuid"
+            }
+          ]
+        },
+        {
+          "name": "groczySlotDayIdx",
+          "keys": [
+            {
+              "attribute": "windowCode"
+            },
+            {
+              "attribute": "deliveryDay"
+            }
+          ]
+        },
+        {
+          "name": "groczySlotOrderIdx",
+          "keys": [
+            {
+              "attribute": "orderCode"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

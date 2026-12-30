@@ -1,0 +1,28 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczyslots",
+    "name": "Groczy Delivery Slots",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "The customer picks a day and a time window for the delivery. Each window takes only so many orders.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczyslots/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "delivery",
+        "slots"
+    ],
+    "requires": {
+        "commerce": [
+            "easyrest",
+            "easyrestocc",
+            "commerceservices",
+            "commercefacades",
+            "easytype"
+        ]
+    },
+    "requiredForStartup": true
+}

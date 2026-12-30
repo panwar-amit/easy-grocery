@@ -1,0 +1,9 @@
+REMOVE EasyRest; name[unique = true]
+; groczySlots
+; groczyChooseSlot
+; groczyOrderSlot
+
+REMOVE EasyRestGroup; name[unique = true]
+; Groczy Delivery Slots
+
+# The windows and the bookings stay: open orders need their time.

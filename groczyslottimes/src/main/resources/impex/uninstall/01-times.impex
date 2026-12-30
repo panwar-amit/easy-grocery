@@ -1,0 +1,9 @@
+# Without windows, customers order as before and choose no time.
+REMOVE GroczySlotWindow; code[unique = true]
+; groczy-standard-morning
+; groczy-standard-day
+; groczy-standard-afternoon
+; groczy-standard-evening
+; groczy-express-morning
+; groczy-express-noon
+; groczy-express-evening

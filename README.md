@@ -15,6 +15,8 @@ A grocery store beside the stores that you have already: prices in rupees with G
 | [groczyprices](groczyprices/README.md) | Their prices | `groczypublish` | prices come from an ERP system |
 | [groczystock](groczystock/README.md) | A warehouse and their stock | `groczypublish` | stock comes from a warehouse system |
 | [groczydelivery](groczydelivery/README.md) | Standard and express delivery | `groczysite` | a carrier decides |
+| [groczyslots](groczyslots/README.md) | Choosing a day and a time window, with a limit of orders | | |
+| [groczyslottimes](groczyslottimes/README.md) | The windows of both deliveries | `groczydelivery`, `groczyslots` | a carrier has its own times |
 | [groczysearch](groczysearch/README.md) | Search, filters and sorting with Solr | `groczypublish` | another search is used |
 | [groczycontent](groczycontent/README.md) | Pages, menus and texts for a Spartacus storefront | `groczypublish` | |
 | [groczyfeatured](groczyfeatured/README.md) | Which products the start page shows | `groczycontent`, `groczyproducts` | products come from elsewhere |

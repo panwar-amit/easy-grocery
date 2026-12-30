@@ -1,0 +1,10 @@
+# Days are counted from today: 1 is tomorrow. The numbers of orders are only an example.
+
+INSERT_UPDATE GroczySlotWindow; code[unique = true]        ; deliveryMode    ; startTime ; endTime ; firstDay ; lastDay ; closesHoursBefore ; capacity ; active
+                              ; groczy-standard-morning    ; groczy-standard ; 07:00     ; 10:00   ; 1        ; 4       ; 12                ; 20       ; true
+                              ; groczy-standard-day        ; groczy-standard ; 10:00     ; 13:00   ; 1        ; 4       ; 12                ; 20       ; true
+                              ; groczy-standard-afternoon  ; groczy-standard ; 16:00     ; 19:00   ; 1        ; 4       ; 12                ; 20       ; true
+                              ; groczy-standard-evening    ; groczy-standard ; 19:00     ; 22:00   ; 1        ; 4       ; 12                ; 20       ; true
+                              ; groczy-express-morning     ; groczy-express  ; 07:00     ; 09:00   ; 1        ; 1       ; 6                 ; 10       ; true
+                              ; groczy-express-noon        ; groczy-express  ; 11:00     ; 13:00   ; 1        ; 1       ; 6                 ; 10       ; true
+                              ; groczy-express-evening     ; groczy-express  ; 18:00     ; 20:00   ; 1        ; 1       ; 6                 ; 10       ; true
