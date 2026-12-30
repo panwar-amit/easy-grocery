@@ -1,0 +1,28 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczysamplesubstitutes",
+    "name": "Groczy Sample Substitutes",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Which sample products of Groczy can stand in for each other.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczysamplesubstitutes/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "products",
+        "sample"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczyproducts",
+            "com.github.panwaramit.easy:groczypublish"
+        ],
+        "commerce": [
+            "commerceservices"
+        ]
+    },
+    "requiredForStartup": false
+}

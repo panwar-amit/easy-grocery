@@ -1,0 +1,26 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczybuyagain",
+    "name": "Groczy Buy Again",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "What a customer has bought before, the usual things first.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczybuyagain/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "orders",
+        "customers"
+    ],
+    "requires": {
+        "commerce": [
+            "easyrest",
+            "easyrestocc",
+            "commerceservices"
+        ]
+    },
+    "requiredForStartup": true
+}

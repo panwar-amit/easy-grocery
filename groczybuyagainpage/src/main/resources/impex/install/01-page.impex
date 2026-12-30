@@ -1,0 +1,33 @@
+# The page in the account, and its entry in the menu
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version[default = 'Staged'])[default = 'groczyContentCatalog:Staged']
+
+INSERT_UPDATE CMSFlexComponent; $contentCV[unique = true] ; uid[unique = true]      ; name                    ; flexType
+                              ;                           ; GroczyBuyAgainComponent ; GroczyBuyAgainComponent ; GroczyBuyAgainComponent
+
+INSERT_UPDATE ContentPage; $contentCV[unique = true] ; uid[unique = true] ; name        ; masterTemplate(uid, $contentCV) ; label                 ; title[lang = en] ; title[lang = hi]  ; defaultPage ; approvalStatus(code)
+                         ;                           ; buyAgain           ; "Buy again" ; AccountPageTemplate             ; /my-account/buy-again ; "Buy again"      ; "फिर से खरीदें" ; true        ; approved
+
+INSERT_UPDATE ContentSlot; $contentCV[unique = true] ; uid[unique = true]       ; name                    ; active ; cmsComponents(uid, $contentCV)
+                         ;                           ; BodyContentSlot-buyAgain ; BodyContent of buyAgain ; true   ; GroczyBuyAgainComponent
+
+INSERT_UPDATE ContentSlotForPage; $contentCV[unique = true] ; uid[unique = true]   ; position[unique = true] ; page(uid, $contentCV)[unique = true] ; contentSlot(uid, $contentCV)[unique = true]
+                                ;                           ; BodyContent-buyAgain ; BodyContent             ; buyAgain                             ; BodyContentSlot-buyAgain
+
+INSERT_UPDATE CMSLinkComponent; $contentCV[unique = true] ; uid[unique = true] ; name        ; url                   ; linkName[lang = en] ; linkName[lang = hi] ; target(code)
+                              ;                           ; BuyAgainLink       ; "Buy again" ; /my-account/buy-again ; "Buy again"         ; "फिर से खरीदें"    ; sameWindow
+
+INSERT_UPDATE CMSNavigationNode; uid[unique = true] ; $contentCV[unique = true] ; name        ; parent(uid, $contentCV) ; title[lang = en] ; title[lang = hi]
+                               ; BuyAgainNavNode    ;                           ; "Buy again" ; MyAccountNavNode        ; "Buy again"      ; "फिर से खरीदें"
+
+INSERT_UPDATE CMSNavigationEntry; uid[unique = true]   ; $contentCV[unique = true] ; name        ; navigationNode(uid, $contentCV) ; item(CMSLinkComponent.uid, CMSLinkComponent.$contentCV)
+                                ; BuyAgainNavNodeEntry ;                           ; "Buy again" ; BuyAgainNavNode                 ; BuyAgainLink
+
+# "Sign out" stays the last entry: it leaves the menu for a moment and comes back at the end
+UPDATE CMSNavigationNode[parallel = false]; uid[unique = true] ; $contentCV[unique = true] ; parent(uid, $contentCV)
+                                          ; SignOutNavNode     ;                           ; GroczyNavNode
+                                          ; SignOutNavNode     ;                           ; MyAccountNavNode
+
+# Publishing looks at the menu itself only if the menu was changed, not if an entry was
+UPDATE CMSNavigationNode; uid[unique = true] ; $contentCV[unique = true] ; children(uid, $contentCV)[mode = append]
+                        ; MyAccountNavNode   ;                           ; BuyAgainNavNode

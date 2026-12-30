@@ -1,0 +1,29 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczybuyagainpage",
+    "name": "Groczy Buy Again Page",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "The page \"Buy again\" in the account, and its entry in the menu, in English and Hindi.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczybuyagainpage/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "orders",
+        "content"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczybuyagain",
+            "com.github.panwaramit.easy:groczycontent",
+            "com.github.panwaramit.easy:groczypublish"
+        ],
+        "commerce": [
+            "acceleratorcms"
+        ]
+    },
+    "requiredForStartup": false
+}

@@ -1,0 +1,29 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "groczysubstitutes",
+    "name": "Groczy Substitutes",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Offers something similar for a product that is sold out, and respects diet and allergens.",
+    "documentation": "https://github.com/panwar-amit/easy-grocery/blob/main/groczysubstitutes/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "grocery",
+        "products",
+        "substitutes"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:groczydetails"
+        ],
+        "commerce": [
+            "easyrest",
+            "easyrestocc",
+            "commerceservices"
+        ]
+    },
+    "requiredForStartup": true
+}

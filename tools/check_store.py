@@ -200,5 +200,18 @@ call("PUT", f"users/anonymous/carts/{guid}/deliverymode", None, deliveryModeId="
 offer = call("GET", slots)
 check("express delivery has its own times, so the choice is open again", offer.get("needed") and "selected" not in offer, offer)
 
+# Substitutes and "buy again"
+pair = next((r for r in call("GET", "products/atta-5kg/references", referenceType="SIMILAR", fields="FULL").get("references", []) if r["target"]["code"] == "atta-1kg"), {})
+check("five small packs of atta stand in for the big one", pair.get("quantity") == 5, pair)
+answer = call("GET", "easy/substitutes", codes=",".join(codes[:50]))
+in_stock = {p["code"] for p in everything["products"] if p["stock"]["stockLevelStatus"] != "outOfStock"}
+check("nothing is offered for a product that is in stock", "products" in answer and not in_stock & {p["code"] for p in answer["products"]}, answer)
+check("substitutes for nothing are an error", "products" not in call("GET", "easy/substitutes", codes=""))
+check("a guest has bought nothing", call("GET", "users/anonymous/easy/buy-again") == {"products": []})
+check("nobody sees what others have bought", call("GET", "users/current/easy/buy-again").get("status") == 401 and call("GET", "users/guest@example.com/easy/buy-again").get("status") == 401)
+for lang, title in (("en", "Buy again"), ("hi", "फिर से खरीदें")):
+    page = call("GET", "cms/pages", pageType="ContentPage", pageLabelOrId="/my-account/buy-again", lang=lang)
+    check(f"there is a page 'Buy again' in {lang}", page.get("title") == title and "GroczyBuyAgainComponent" in json.dumps(page), page)
+
 print("all right" if not failed else f"{failed} wrong")
 sys.exit(bool(failed))

@@ -1,0 +1,44 @@
+# Made up for the sample products. The first one of a product is offered first, so SAP Commerce must not import several lines at once.
+# The quantity says how many packs stand in for one.
+
+$catalogVersion = catalogVersion(catalog(id[default = 'groczyProductCatalog']), version[default = 'Staged'])[default = 'groczyProductCatalog:Staged']
+
+INSERT_UPDATE ProductReference[parallel = false] ; source(code, $catalogVersion)[unique = true] ; target(code, $catalogVersion)[unique = true] ; quantity ; referenceType(code)[unique = true, default = SIMILAR] ; preselected[default = false] ; active[default = true]
+                              ; milk-fresh-500ml            ; milk-uht-1l                 ; 1        ;                                                              ;                                ;
+                              ; milk-uht-1l                 ; milk-fresh-500ml            ; 2        ;                                                              ;                                ;
+                              ; butter-100g                 ; ghee-500ml                  ; 1        ;                                                              ;                                ;
+                              ; ghee-500ml                  ; butter-100g                 ; 5        ;                                                              ;                                ;
+                              ; paneer-200g                 ; cheese-slices-200g          ; 1        ;                                                              ;                                ;
+                              ; cheese-slices-200g          ; paneer-200g                 ; 1        ;                                                              ;                                ;
+                              ; chapati-10                  ; paratha-frozen-5            ; 2        ;                                                              ;                                ;
+                              ; paratha-frozen-5            ; chapati-10                  ; 1        ;                                                              ;                                ;
+                              ; atta-5kg                    ; atta-1kg                    ; 5        ;                                                              ;                                ;
+                              ; atta-1kg                    ; atta-5kg                    ; 1        ;                                                              ;                                ;
+                              ; rice-basmati-1kg            ; rice-basmati-5kg            ; 1        ;                                                              ;                                ;
+                              ; rice-basmati-5kg            ; rice-basmati-1kg            ; 5        ;                                                              ;                                ;
+                              ; rice-basmati-5kg            ; rice-sona-5kg               ; 1        ;                                                              ;                                ;
+                              ; rice-sona-5kg               ; rice-basmati-5kg            ; 1        ;                                                              ;                                ;
+                              ; toor-dal-1kg                ; moong-dal-1kg               ; 1        ;                                                              ;                                ;
+                              ; toor-dal-1kg                ; chana-dal-1kg               ; 1        ;                                                              ;                                ;
+                              ; moong-dal-1kg               ; toor-dal-1kg                ; 1        ;                                                              ;                                ;
+                              ; moong-dal-1kg               ; chana-dal-1kg               ; 1        ;                                                              ;                                ;
+                              ; chana-dal-1kg               ; toor-dal-1kg                ; 1        ;                                                              ;                                ;
+                              ; chana-dal-1kg               ; rajma-500g                  ; 2        ;                                                              ;                                ;
+                              ; rajma-500g                  ; chana-dal-1kg               ; 1        ;                                                              ;                                ;
+                              ; mustard-oil-1l              ; sunflower-oil-1l            ; 1        ;                                                              ;                                ;
+                              ; sunflower-oil-1l            ; mustard-oil-1l              ; 1        ;                                                              ;                                ;
+                              ; bhujia-200g                 ; mixture-400g                ; 1        ;                                                              ;                                ;
+                              ; mixture-400g                ; bhujia-200g                 ; 2        ;                                                              ;                                ;
+                              ; tea-500g                    ; coffee-instant-100g         ; 1        ;                                                              ;                                ;
+                              ; coffee-instant-100g         ; tea-500g                    ; 1        ;                                                              ;                                ;
+                              ; mango-drink-1l              ; coconut-water-200ml         ; 5        ;                                                              ;                                ;
+                              ; coconut-water-200ml         ; mango-drink-1l              ; 1        ;                                                              ;                                ;
+                              ; cola-750ml                  ; mango-drink-1l              ; 1        ;                                                              ;                                ;
+                              ; spinach-bunch               ; okra-250g                   ; 1        ;                                                              ;                                ;
+                              ; okra-250g                   ; cauliflower-1               ; 1        ;                                                              ;                                ;
+                              ; cauliflower-1               ; okra-250g                   ; 2        ;                                                              ;                                ;
+                              ; banana-6                    ; apple-4                     ; 1        ;                                                              ;                                ;
+                              ; apple-4                     ; banana-6                    ; 1        ;                                                              ;                                ;
+                              ; mango-1kg                   ; apple-4                     ; 1        ;                                                              ;                                ;
+                              ; jam-500g                    ; honey-250g                  ; 1        ;                                                              ;                                ;
+                              ; honey-250g                  ; jam-500g                    ; 1        ;                                                              ;                                ;

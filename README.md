@@ -8,9 +8,11 @@ A grocery store beside the stores that you have already: prices in rupees with G
 | [groczysite](groczysite/README.md) | The site, the store and empty catalogs | `groczygst` | |
 | [groczydetails](groczydetails/README.md) | Price per kilo, vegetarian mark, allergens and shelf life | | |
 | [groczysampledetails](groczysampledetails/README.md) | Made-up details for the sample products | `groczydetails`, `groczyproducts`, `groczypublish` | A PIM system |
+| [groczysubstitutes](groczysubstitutes/README.md) | Something similar for a product that is sold out | `groczydetails` | a recommendation service is used |
 | [groczyhindi](groczyhindi/README.md) | Hindi names of states, titles and cards | `groczygst`, `groczysite` | |
 | [groczypublish](groczypublish/README.md) | The job that puts catalogs online and builds the search | `groczysite` | |
 | [groczyproducts](groczyproducts/README.md) | 66 sample products in 8 categories | `groczypublish` | products come from a PIM system |
+| [groczysamplesubstitutes](groczysamplesubstitutes/README.md) | Pairs of sample products that can stand in for each other | `groczyproducts`, `groczypublish` | products come from a PIM system |
 | [groczypictures](groczypictures/README.md) | Their pictures, in six sizes | `groczyproducts`, `groczypublish` | you have photos |
 | [groczyprices](groczyprices/README.md) | Their prices | `groczypublish` | prices come from an ERP system |
 | [groczystock](groczystock/README.md) | A warehouse and their stock | `groczypublish` | stock comes from a warehouse system |
@@ -19,6 +21,8 @@ A grocery store beside the stores that you have already: prices in rupees with G
 | [groczyslottimes](groczyslottimes/README.md) | The windows of both deliveries | `groczydelivery`, `groczyslots` | a carrier has its own times |
 | [groczysearch](groczysearch/README.md) | Search, filters and sorting with Solr | `groczypublish` | another search is used |
 | [groczycontent](groczycontent/README.md) | Pages, menus and texts for a Spartacus storefront | `groczypublish` | |
+| [groczybuyagain](groczybuyagain/README.md) | What a customer has bought before | | |
+| [groczybuyagainpage](groczybuyagainpage/README.md) | The page "Buy again" and its entry in the menu | `groczybuyagain`, `groczycontent`, `groczypublish` | |
 | [groczyfeatured](groczyfeatured/README.md) | Which products the start page shows | `groczycontent`, `groczyproducts` | products come from elsewhere |
 | [groczypromotions](groczypromotions/README.md) | The promotion banners of the start page | `groczycontent`, `groczypublish` | a marketing tool brings them |
 | [groczyconsents](groczyconsents/README.md) | What customers may agree to, such as news by e-mail | `groczysite` | a consent tool is used |
@@ -48,7 +52,7 @@ In a cluster, one node needs the node group `integration`. Without it the framew
 
 ## The storefront
 
-Its pages are in this repository, its look is in three [Spartacus libraries](https://github.com/panwar-amit/spartacus-libraries): `groczy-theme-sap` (colours and layout), `groczy-banners-sap` (tiles and banners) and `groczy-gst-sap` (the GST statement in cart, checkout and order). Each one can be left out or replaced.
+Its pages are in this repository, its look and its functions are in seven [Spartacus libraries](https://github.com/panwar-amit/spartacus-libraries): `groczy-theme-sap` (colours and layout), `groczy-banners-sap` (tiles and banners) `groczy-gst-sap` (the GST statement in cart, checkout and order), `groczy-details-sap` (price per kilo, diet and allergens), `groczy-slots-sap` (delivery times), `groczy-substitutes-sap` (something similar for what is sold out) and `groczy-buy-again-sap` (what a customer has bought before). Each one can be left out or replaced.
 
 ## Change or replace one part
 

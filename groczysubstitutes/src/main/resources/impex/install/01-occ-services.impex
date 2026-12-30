@@ -1,0 +1,6 @@
+INSERT_UPDATE EasyRestGroup; name[unique = true]
+                           ; Groczy Substitutes
+
+# Open like the products themselves: it tells only what the product pages show.
+INSERT_UPDATE EasyRest; name[unique = true]; easyRestGroup(name); path[unique = true]; method(code)[unique = true]; format(code); contentType(code); authenticationMethod(code); type(code); csrf; cacheControl(code); springBean; swaggerSummary
+; groczySubstitutes ; Groczy Substitutes ; {baseSiteId}/easy/substitutes ; GET ; NONE ; JSON ; NONE ; EASY_REST_OCC ; false ; NO_STORE ; groczySubstitutesController ; What can stand in for products that are sold out

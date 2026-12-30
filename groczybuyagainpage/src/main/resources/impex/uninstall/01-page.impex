@@ -1,0 +1,11 @@
+# The entry of the menu goes at once, also from the shop that is online. The page stays, and nothing leads there.
+
+$catalogVersion = catalogVersion(CatalogVersion.catalog(Catalog.id), CatalogVersion.version)[unique = true]
+
+REMOVE CMSNavigationEntry; uid[unique = true]   ; $catalogVersion
+                         ; BuyAgainNavNodeEntry ; groczyContentCatalog:Staged
+                         ; BuyAgainNavNodeEntry ; groczyContentCatalog:Online
+
+REMOVE CMSNavigationNode; uid[unique = true] ; $catalogVersion
+                        ; BuyAgainNavNode    ; groczyContentCatalog:Staged
+                        ; BuyAgainNavNode    ; groczyContentCatalog:Online

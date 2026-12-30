@@ -1,0 +1,6 @@
+INSERT_UPDATE EasyRestGroup; name[unique = true]
+                           ; Groczy Buy Again
+
+# As in the rest of OCC, guests have no sign-in. For addresses with users, SAP's own filters check that the user is the caller.
+INSERT_UPDATE EasyRest; name[unique = true]; easyRestGroup(name); path[unique = true]; method(code)[unique = true]; format(code); contentType(code); authenticationMethod(code); type(code); csrf; cacheControl(code); springBean; swaggerSummary
+; groczyBuyAgain ; Groczy Buy Again ; {baseSiteId}/users/{userId}/easy/buy-again ; GET ; NONE ; JSON ; NONE ; EASY_REST_OCC ; false ; NO_STORE ; groczyBuyAgainController ; What the customer has bought before
