@@ -1,0 +1,75 @@
+# The e-mail about a new order. SAP Commerce finds it by the name OrderConfirmationEmailTemplate and sends it.
+# $m has what the extension adds: products, GST, delivery time and address, as text that is safe in HTML.
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version[default = 'Staged'])[default = 'groczyContentCatalog:Staged']
+
+UPDATE GenericItem[processor = de.hybris.platform.commerceservices.impex.impl.ConfigPropertyImportProcessor]; pk[unique = true]
+$sender = $config-groczyordermail.sender
+
+INSERT_UPDATE RendererTemplate; code[unique = true]            ; contextClass ; rendererType(code)[default = 'velocity']
+                              ; groczyOrderConfirmationSubject ; de.hybris.platform.yacceleratorfacades.process.email.context.OrderNotificationEmailContext ;
+                              ; groczyOrderConfirmationBody    ; de.hybris.platform.yacceleratorfacades.process.email.context.OrderNotificationEmailContext ;
+
+UPDATE RendererTemplate; code[unique = true]            ; templateScript[lang = en] ; templateScript[lang = hi]
+                       ; groczyOrderConfirmationSubject ; "Your order $ctx.groczy.code from $ctx.baseSite.name" ; "$ctx.baseSite.name से आपका ऑर्डर $ctx.groczy.code"
+                       ; groczyOrderConfirmationBody    ; "#set($m = $ctx.groczy)<!DOCTYPE html>
+<html lang=""en""><head><meta charset=""UTF-8""></head>
+<body style=""margin: 0; background: #fdf6ec; font-family: sans-serif; color: #2f1712"">
+<div style=""max-width: 560px; margin: 0 auto; padding: 24px; background: #ffffff"">
+<h1 style=""font-size: 22px; color: #9a4a1a"">Thank you for your order</h1>
+<p>Hello#if($m.name) $m.name#end, we have received your order <b>$m.code</b>.</p>
+#if($m.time)<p><b>We deliver on</b><br>$m.time.day, between $m.time.from and $m.time.to</p>#end
+#if(!$m.address.isEmpty())<p><b>To</b>#foreach($line in $m.address)<br>$line#end</p>#end
+<h2 style=""font-size: 17px"">Your order</h2>
+<table style=""width: 100%; border-collapse: collapse"">
+#foreach($line in $m.lines)<tr><td style=""padding: 4px 8px 4px 0"">$line.quantity × $line.name</td><td style=""text-align: right; padding: 4px 0"">$line.amount</td></tr>
+#end
+<tr><td style=""padding: 12px 8px 4px 0; border-top: 1px solid #e8d9c5"">Products</td><td style=""text-align: right; padding: 12px 0 4px; border-top: 1px solid #e8d9c5"">$m.subtotal</td></tr>
+#if($m.discount)<tr><td style=""padding: 4px 8px 4px 0"">Discount</td><td style=""text-align: right; padding: 4px 0"">-$m.discount</td></tr>#end
+#if($m.deliveryMode)<tr><td style=""padding: 4px 8px 4px 0"">$m.deliveryMode</td><td style=""text-align: right; padding: 4px 0"">#if($m.delivery)$m.delivery#{else}Free#end</td></tr>#end
+<tr><td style=""padding: 4px 8px 4px 0""><b>Total</b></td><td style=""text-align: right; padding: 4px 0""><b>$m.total</b></td></tr>
+</table>
+<h2 style=""font-size: 17px"">Includes $m.gst.tax GST</h2>
+<table style=""width: 100%; border-collapse: collapse"">
+<tr><th style=""text-align: left"">Rate</th><th style=""text-align: right"">Before tax</th><th style=""text-align: right"">GST</th></tr>
+#foreach($band in $m.gst.bands)<tr><td style=""padding: 4px 8px 4px 0"">$band.rate %</td><td style=""text-align: right; padding: 4px 0"">$band.taxable</td><td style=""text-align: right; padding: 4px 0"">$band.tax</td></tr>
+#end
+</table>
+<p style=""font-size: 14px"">#if($m.gst.cgst)Central GST (CGST): $m.gst.cgst<br>#end#if($m.gst.sgst)State GST (SGST): $m.gst.sgst<br>#end#if($m.gst.utgst)Union territory GST (UTGST): $m.gst.utgst<br>#end#if($m.gst.igst)Integrated GST (IGST): $m.gst.igst<br>#end</p>
+<p style=""font-size: 14px"">This e-mail confirms your order. It is not a tax invoice.</p>
+#if($m.url)<p><a href=""$m.url"" style=""color: #9a4a1a"">See your order</a></p>#end
+<p style=""font-size: 13px; color: #6b5a4e"">$ctx.baseSite.name</p>
+</div></body></html>" ; "#set($m = $ctx.groczy)<!DOCTYPE html>
+<html lang=""hi""><head><meta charset=""UTF-8""></head>
+<body style=""margin: 0; background: #fdf6ec; font-family: sans-serif; color: #2f1712"">
+<div style=""max-width: 560px; margin: 0 auto; padding: 24px; background: #ffffff"">
+<h1 style=""font-size: 22px; color: #9a4a1a"">आपके ऑर्डर के लिए धन्यवाद</h1>
+<p>नमस्ते#if($m.name) $m.name#end, हमें आपका ऑर्डर <b>$m.code</b> मिल गया है।</p>
+#if($m.time)<p><b>डिलीवरी का समय</b><br>$m.time.day, $m.time.from से $m.time.to के बीच</p>#end
+#if(!$m.address.isEmpty())<p><b>पता</b>#foreach($line in $m.address)<br>$line#end</p>#end
+<h2 style=""font-size: 17px"">आपका ऑर्डर</h2>
+<table style=""width: 100%; border-collapse: collapse"">
+#foreach($line in $m.lines)<tr><td style=""padding: 4px 8px 4px 0"">$line.quantity × $line.name</td><td style=""text-align: right; padding: 4px 0"">$line.amount</td></tr>
+#end
+<tr><td style=""padding: 12px 8px 4px 0; border-top: 1px solid #e8d9c5"">सामान</td><td style=""text-align: right; padding: 12px 0 4px; border-top: 1px solid #e8d9c5"">$m.subtotal</td></tr>
+#if($m.discount)<tr><td style=""padding: 4px 8px 4px 0"">छूट</td><td style=""text-align: right; padding: 4px 0"">-$m.discount</td></tr>#end
+#if($m.deliveryMode)<tr><td style=""padding: 4px 8px 4px 0"">$m.deliveryMode</td><td style=""text-align: right; padding: 4px 0"">#if($m.delivery)$m.delivery#{else}मुफ़्त#end</td></tr>#end
+<tr><td style=""padding: 4px 8px 4px 0""><b>कुल</b></td><td style=""text-align: right; padding: 4px 0""><b>$m.total</b></td></tr>
+</table>
+<h2 style=""font-size: 17px"">$m.gst.tax जीएसटी शामिल है</h2>
+<table style=""width: 100%; border-collapse: collapse"">
+<tr><th style=""text-align: left"">दर</th><th style=""text-align: right"">कर से पहले</th><th style=""text-align: right"">जीएसटी</th></tr>
+#foreach($band in $m.gst.bands)<tr><td style=""padding: 4px 8px 4px 0"">$band.rate %</td><td style=""text-align: right; padding: 4px 0"">$band.taxable</td><td style=""text-align: right; padding: 4px 0"">$band.tax</td></tr>
+#end
+</table>
+<p style=""font-size: 14px"">#if($m.gst.cgst)केंद्रीय जीएसटी (CGST): $m.gst.cgst<br>#end#if($m.gst.sgst)राज्य जीएसटी (SGST): $m.gst.sgst<br>#end#if($m.gst.utgst)केंद्र शासित प्रदेश जीएसटी (UTGST): $m.gst.utgst<br>#end#if($m.gst.igst)एकीकृत जीएसटी (IGST): $m.gst.igst<br>#end</p>
+<p style=""font-size: 14px"">यह ई-मेल आपके ऑर्डर की पुष्टि है। यह टैक्स इनवॉइस नहीं है।</p>
+#if($m.url)<p><a href=""$m.url"" style=""color: #9a4a1a"">अपना ऑर्डर देखें</a></p>#end
+<p style=""font-size: 13px; color: #6b5a4e"">$ctx.baseSite.name</p>
+</div></body></html>"
+
+INSERT_UPDATE EmailPageTemplate; $contentCV[unique = true] ; uid[unique = true]             ; name                 ; active ; frontendTemplateName   ; subject(code)                  ; htmlTemplate(code)          ; restrictedPageTypes(code)
+                               ;                           ; OrderConfirmationEmailTemplate ; "E-mail for an order" ; true   ; orderConfirmationEmail ; groczyOrderConfirmationSubject ; groczyOrderConfirmationBody ; EmailPage
+
+INSERT_UPDATE EmailPage; $contentCV[unique = true] ; uid[unique = true]     ; name                 ; masterTemplate(uid, $contentCV) ; defaultPage ; approvalStatus(code) ; fromEmail[lang = en] ; fromEmail[lang = hi] ; fromName[lang = en] ; fromName[lang = hi]
+                       ;                           ; OrderConfirmationEmail ; "E-mail for an order" ; OrderConfirmationEmailTemplate  ; true        ; approved             ; $sender              ; $sender              ; Groczy              ; Groczy

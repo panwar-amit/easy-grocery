@@ -19,6 +19,7 @@ A grocery store beside the stores that you have already: prices in rupees with G
 | [groczydelivery](groczydelivery/README.md) | Standard and express delivery | `groczysite` | a carrier decides |
 | [groczyslots](groczyslots/README.md) | Choosing a day and a time window, with a limit of orders | | |
 | [groczyslottimes](groczyslottimes/README.md) | The windows of both deliveries | `groczydelivery`, `groczyslots` | a carrier has its own times |
+| [groczyordermail](groczyordermail/README.md) | The confirmation of an order by e-mail | `groczygst`, `groczyslots`, `groczypublish` | another service sends e-mails |
 | [groczysearch](groczysearch/README.md) | Search, filters and sorting with Solr | `groczypublish` | another search is used |
 | [groczycontent](groczycontent/README.md) | Pages, menus and texts for a Spartacus storefront | `groczypublish` | |
 | [groczybuyagain](groczybuyagain/README.md) | What a customer has bought before | | |
@@ -52,7 +53,7 @@ In a cluster, one node needs the node group `integration`. Without it the framew
 
 ## The storefront
 
-Its pages are in this repository, its look and its functions are in seven [Spartacus libraries](https://github.com/panwar-amit/spartacus-libraries): `groczy-theme-sap` (colours and layout), `groczy-banners-sap` (tiles and banners) `groczy-gst-sap` (the GST statement in cart, checkout and order), `groczy-details-sap` (price per kilo, diet and allergens), `groczy-slots-sap` (delivery times), `groczy-substitutes-sap` (something similar for what is sold out) and `groczy-buy-again-sap` (what a customer has bought before). Each one can be left out or replaced.
+Its pages are in this repository, its look and its functions are in seven [Spartacus libraries](https://github.com/panwar-amit/spartacus-libraries): `groczy-theme-sap` (colours and layout), `groczy-banners-sap` (tiles and banners), `groczy-gst-sap` (the GST statement in cart, checkout and order), `groczy-details-sap` (price per kilo, diet and allergens), `groczy-slots-sap` (delivery times), `groczy-substitutes-sap` (something similar for what is sold out) and `groczy-buy-again-sap` (what a customer has bought before). Each one can be left out or replaced.
 
 ## Change or replace one part
 

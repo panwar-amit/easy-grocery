@@ -1,0 +1,15 @@
+# Without the extension, the text has no data to fill in. So the e-mail goes with it, also the one that is online.
+
+$contentCV = catalogVersion(CatalogVersion.catalog(Catalog.id[default = 'groczyContentCatalog']), CatalogVersion.version)[unique = true]
+
+REMOVE EmailPage; uid[unique = true]     ; $contentCV
+                ; OrderConfirmationEmail ; groczyContentCatalog:Staged
+                ; OrderConfirmationEmail ; groczyContentCatalog:Online
+
+REMOVE EmailPageTemplate; uid[unique = true]             ; $contentCV
+                        ; OrderConfirmationEmailTemplate ; groczyContentCatalog:Staged
+                        ; OrderConfirmationEmailTemplate ; groczyContentCatalog:Online
+
+REMOVE RendererTemplate; code[unique = true]
+                       ; groczyOrderConfirmationSubject
+                       ; groczyOrderConfirmationBody
