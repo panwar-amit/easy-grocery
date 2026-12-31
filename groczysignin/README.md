@@ -11,7 +11,7 @@ If the storefront passes requests on to SAP Commerce, `/authorizationserver` mus
 It is optional, and comes from the repository [easy-logins](https://github.com/panwar-amit/easy-logins). The storefront has the button already and shows it once Groczy has a client ID:
 
 1. Install `easysociallogin` and `easygooglelogin` from there.
-2. Get a client ID as the [guide of easygooglelogin](https://github.com/panwar-amit/easy-logins/blob/main/easygooglelogin/README.md) says. The authorised origins are the address of your storefront. For your own computer they are `http://localhost` and `http://localhost:4300`.
+2. Get a client ID as the [guide of easygooglelogin](https://github.com/panwar-amit/easy-logins/blob/main/easygooglelogin/README.md) says. The authorised origins are the address of your storefront. For your own computer they are `http://localhost` and `https://localhost:4200`.
 3. Set it in your `local.properties` or the Cloud Portal, and restart. The ending `.groczy` keeps the login away from your other sites:
 
 ```properties
