@@ -1,9 +1,11 @@
 package com.github.panwaramit.easy.groczy.publish
 
+import de.hybris.platform.core.PK
 import de.hybris.platform.cronjob.enums.CronJobResult
 import de.hybris.platform.cronjob.model.CronJobModel
 import de.hybris.platform.servicelayer.cronjob.CronJobService
 import de.hybris.platform.servicelayer.model.ModelService
+import de.hybris.platform.servicelayer.search.FlexibleSearchQuery
 import de.hybris.platform.servicelayer.search.FlexibleSearchService
 import de.hybris.platform.servicelayer.search.SearchResult
 import de.hybris.platform.task.RetryLaterException
@@ -17,14 +19,22 @@ class PublishRunnerTest extends Specification {
     static final Date INSTALLED = new Date(1_000_000L)
 
     def jobs = Mock(CronJobService)
-    def waiting = []
-    def search = Stub(FlexibleSearchService) { search(_) >> { Stub(SearchResult) { getResult() >> waiting } } }
+    List<PK> waiting = []
+    /** As in SAP Commerce: an item is loaded only when it is read, and it can be gone by then. A key is there with the search. */
+    def search = Stub(FlexibleSearchService) {
+        search(_) >> { FlexibleSearchQuery query ->
+            assert query.resultClassList == [PK]: 'It would load an order that another node may delete'
+            Stub(SearchResult) { getResult() >> waiting }
+        }
+    }
+    long keys = 0
     def runner = new PublishRunner(cronJobService: jobs, modelService: Stub(ModelService), flexibleSearchService: search)
     def job = Stub(CronJobModel)
     def tasks = Stub(TaskService)
 
     private TaskModel task(int retry = 0) {
-        return Stub(TaskModel) { getContextItem() >> job; getCreationtime() >> INSTALLED; getRetry() >> retry }
+        def pk = PK.fromLong(++keys)
+        return Stub(TaskModel) { getPk() >> pk; getContextItem() >> job; getCreationtime() >> INSTALLED; getRetry() >> retry }
     }
 
     def "it waits while the job runs"() {
@@ -42,7 +52,7 @@ class PublishRunnerTest extends Specification {
         job.getStartTime() >> new Date(INSTALLED.time - 10_000L)
         def older = task()
         def newer = task()
-        waiting << older
+        waiting << older.pk
 
         when:
         runner.run(tasks, newer)
@@ -56,6 +66,18 @@ class PublishRunnerTest extends Specification {
 
         then:
         1 * jobs.performCronJob(job, false)
+        thrown(RetryLaterException)
+    }
+
+    def "it waits for an older order that was deleted right after the search"() {
+        given: 'only its key is left'
+        waiting << PK.fromLong(99)
+
+        when:
+        runner.run(tasks, task())
+
+        then:
+        0 * jobs.performCronJob(*_)
         thrown(RetryLaterException)
     }
 

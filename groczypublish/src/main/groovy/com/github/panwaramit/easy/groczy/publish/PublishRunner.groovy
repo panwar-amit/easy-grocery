@@ -1,5 +1,6 @@
 package com.github.panwaramit.easy.groczy.publish
 
+import de.hybris.platform.core.PK
 import de.hybris.platform.cronjob.enums.CronJobResult
 import de.hybris.platform.cronjob.model.CronJobModel
 import de.hybris.platform.servicelayer.cronjob.CronJobService
@@ -44,7 +45,7 @@ class PublishRunner implements TaskRunner<TaskModel> {
     @Override
     void run(TaskService taskService, TaskModel task) throws RetryLaterException {
         CronJobModel job = task.contextItem as CronJobModel
-        if (oldest(task) != task) {
+        if (oldest(task) != task.pk) {
             throw later('An older order comes first')
         }
         modelService.refresh(job)
@@ -69,14 +70,19 @@ class PublishRunner implements TaskRunner<TaskModel> {
         LOG.error('The catalogs are not published. Start the job in Backoffice.', error)
     }
 
-    /** A finished order is deleted. One that failed for good stays, and must not hold up the others. */
-    private TaskModel oldest(TaskModel task) {
+    /**
+     * A finished order is deleted. One that failed for good stays, and must not hold up the others.
+     * <p>
+     * It asks for the key only. SAP Commerce loads an item after the search, and another node can finish and delete that order in between.
+     */
+    private PK oldest(TaskModel task) {
         def query = new FlexibleSearchQuery('SELECT {pk} FROM {Task} WHERE {runnerBean} = ?bean AND {contextItem} = ?job ' +
                 'AND ({failed} IS NULL OR {failed} = ?no) AND {expirationTimeMillis} > ?now ORDER BY {creationtime}, {pk}')
         query.addQueryParameters([bean: task.runnerBean, job: task.contextItem, no: false, now: System.currentTimeMillis()])
         query.count = 1
         query.disableCaching = true
-        return flexibleSearchService.<TaskModel> search(query).result.find() ?: task
+        query.resultClassList = [PK]
+        return flexibleSearchService.<PK> search(query).result.find() ?: task.pk
     }
 
     private static RetryLaterException later(String why) {
