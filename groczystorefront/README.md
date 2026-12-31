@@ -7,11 +7,21 @@ One thing: where the storefront runs. SAP Commerce needs it for signing in and f
 | `website.groczy.https` | `https://groczy.example` |
 | `website.groczy.http` | the same, with HTTPS too |
 
-It is `https://localhost:4200`, for your own computer. For another address:
+**Set both yourself, before you install [groczysignin](../groczysignin/README.md).** This extension only lists them, in [easy.properties](src/main/resources/easy.properties): a value there would replace yours at each start.
 
-1. Make your own copy (fork) of this repository, and use it in SAP Commerce.
-2. Change both lines in [easy.properties](src/main/resources/easy.properties). The same lines in `local.properties` or in the Cloud Portal do **not** work: this file replaces them at each start.
-3. Update the repository, and install this extension and then [groczysignin](../groczysignin/README.md) again. That one keeps a copy in the database.
-4. Allow the address for OCC, in the property `corsfilter.commercewebservices.allowedOrigins`. No extension here sets it, so your `local.properties` or the Cloud Portal is the right place. If you use the mock payment, see [groczypayment](../groczypayment/README.md) too.
+- **On your own computer:** in `local.properties`, then restart:
+
+```properties
+website.groczy.http=https://localhost:4200
+website.groczy.https=https://localhost:4200
+```
+
+- **In SAP Commerce Cloud:** in `manifest.json` or in the Cloud Portal, with the address of your endpoint.
+
+After a change, install groczysignin again: it keeps a copy in the database.
+
+Allow the address for OCC too, in the property `corsfilter.commercewebservices.allowedOrigins`. If you use the mock payment, see [groczypayment](../groczypayment/README.md).
+
+> **You had an earlier version?** It set `https://localhost:4200` by itself. Add the lines before you update, or signing in and the links in e-mails stop working.
 
 **Uninstall:** remove the extensions that need it first.
