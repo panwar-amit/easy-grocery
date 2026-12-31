@@ -42,7 +42,7 @@ Prices, stock, delivery and search do not need the sample products: they name a 
 
 ## Install
 
-You need SAP Commerce 2211 with the Easy Extension Framework. Import this ImpEx in the administration console, or create the same entry in Backoffice under Easy Repositories:
+You need SAP Commerce 2211 with the Easy Extension Framework. SAP's sample stores are not needed. Import this ImpEx in the administration console, or create the same entry in Backoffice under Easy Repositories:
 
 ```
 INSERT_UPDATE EasyGitRepository; code[unique = true] ; name   ; url                                                  ; branch
