@@ -17,7 +17,7 @@ This extension holds one thing: where the assistant of Groczy is. The rest comes
 
 | Property | What it is |
 |---|---|
-| `groczyassistant.url` | Exactly the `publicUrl` of the shop there. Without it `http://groczy.localhost:8080`, for your own computer |
+| `groczyassistant.url` | Exactly the `publicUrl` of the shop there. **Needed, before you install.** On your own computer `http://groczy.localhost:8080` |
 
 3. Add Groczy on the agentic commerce server: base site `groczy`, currency `INR`, language `en`, and `chat` with `languages: [hi]`.
 
