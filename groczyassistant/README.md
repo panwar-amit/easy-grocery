@@ -8,7 +8,7 @@ This extension holds one thing: where the assistant of Groczy is. The rest comes
 |---|---|
 | [agenticshoppingassistant](https://github.com/panwar-amit/intelligent-easy-extensions/tree/main/agenticshoppingassistant), an easy extension of another repository | The services for the storefront, and the key |
 | An agentic commerce server | Talks to the language model. Groczy needs an entry of its own there |
-| [agentic-shopping-assistant-sap](https://github.com/panwar-amit/spartacus-libraries/tree/main/projects/agentic-shopping-assistant), a library | The window in the storefront |
+| [@amitpanwar/agentic-shopping-assistant-sap](https://github.com/panwar-amit/spartacus-libraries/tree/main/projects/agentic-shopping-assistant), a library | The window in the storefront |
 
 ## Install
 

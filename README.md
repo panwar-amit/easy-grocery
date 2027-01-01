@@ -57,7 +57,7 @@ In a cluster, one node needs the node group `integration`. Without it the framew
 
 ## The storefront
 
-Its pages are in this repository, its look and its functions are in these [Spartacus libraries](https://github.com/panwar-amit/spartacus-libraries): `groczy-theme-sap` (colours and layout), `groczy-banners-sap` (tiles and banners), `groczy-gst-sap` (the GST statement in cart, checkout and order), `groczy-details-sap` (price per kilo, diet and allergens), `groczy-slots-sap` (delivery times), `groczy-substitutes-sap` (something similar for what is sold out), `groczy-buy-again-sap` (what a customer has bought before), `groczy-pay-sap` (Paytm and Google Pay) and `agentic-shopping-assistant-sap` (the shopping assistant). Each one can be left out or replaced.
+Its pages are in this repository, its look and its functions are in these [Spartacus libraries](https://github.com/panwar-amit/spartacus-libraries): `@amitpanwar/groczy-theme-sap` (colours and layout), `@amitpanwar/groczy-banners-sap` (tiles and banners), `@amitpanwar/groczy-gst-sap` (the GST statement in cart, checkout and order), `@amitpanwar/groczy-details-sap` (price per kilo, diet and allergens), `@amitpanwar/groczy-slots-sap` (delivery times), `@amitpanwar/groczy-substitutes-sap` (something similar for what is sold out), `@amitpanwar/groczy-buy-again-sap` (what a customer has bought before), `@amitpanwar/groczy-pay-sap` (Paytm and Google Pay) and `@amitpanwar/agentic-shopping-assistant-sap` (the shopping assistant). Each one can be left out or replaced.
 
 ## Change or replace one part
 

@@ -36,7 +36,7 @@ An order that SAP's fraud check holds is paid already. If staff refuses it, the 
 | `POST /{site}/users/{user}/carts/{cart}/easy/pay` | Starts. `{"method": "paytm", "amount": 137.00, "device": "android", "terms": true}`, with the total that the customer sees. `device` is `android`, `iphone` or `other` |
 | `POST /{site}/easy/pay/result` | `{"payment": "...", "cart": "..."}` from the start. `WAITING`, `FAILED`, `PAYING_BACK`, or `ORDERED` with the order. Ask every three seconds |
 
-The library [groczy-pay-sap](https://github.com/panwar-amit/spartacus-libraries/tree/main/projects/groczy-pay) uses them. Whoever has both numbers can see the order for a day, so keep them out of links and logs.
+The library [@amitpanwar/groczy-pay-sap](https://github.com/panwar-amit/spartacus-libraries/tree/main/projects/groczy-pay) uses them. Whoever has both numbers can see the order for a day, so keep them out of links and logs.
 
 ## Another provider
 
